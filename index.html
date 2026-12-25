@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Денис Волынов — UX/UI & Product Designer</title>
+<meta name="description" content="Портфолио Дениса Волынова — продуктовый и UX/UI дизайнер, 16+ лет опыта." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#151515;--text:#f5f5f5;--muted:#9a9a9a;--accent:#ffd166;--border:rgba(255,255,255,.08);--radius:18px;--max:1120px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:18px 24px;backdrop-filter:blur(12px);background:rgba(10,10,10,.7)}
+.nav__logo{font-weight:700;letter-spacing:-.02em}
+.nav__logo span{color:var(--accent)}
+.nav__links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.nav__links a:hover{color:var(--text)}
+.nav__cta{font-size:14px;padding:10px 18px;border:1px solid var(--border);border-radius:999px;transition:.2s}
+.nav__cta:hover{background:var(--text);color:var(--bg)}
+.hero{max-width:var(--max);margin:0 auto;padding:110px 24px 90px}
+.hero__badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--border);padding:8px 14px;border-radius:999px;margin-bottom:30px}
+.hero__title{font-size:clamp(54px,11vw,128px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin-bottom:26px}
+.hero__subtitle{max-width:560px;font-size:clamp(16px,2vw,20px);color:var(--muted);margin-bottom:22px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:34px}
+.hero__actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:999px;font-size:15px;font-weight:500;transition:.2s}
+.btn--primary{background:var(--text);color:var(--bg)}
+.btn--primary:hover{background:var(--accent)}
+.btn--ghost{border:1px solid var(--border)}
+.btn--ghost:hover{border-color:var(--text)}
+.section{max-width:var(--max);margin:0 auto;padding:90px 24px;border-top:1px solid var(--border)}
+.section__label{font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
+.section__title{font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.05;margin-bottom:42px}
+.about__grid{display:grid;grid-template-columns:1fr 2fr;gap:44px;align-items:start}
+.about__photo{aspect-ratio:3/4;border-radius:var(--radius);background:linear-gradient(135deg,#2a3a1f,#4a6b2e);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:rgba(255,255,255,.35);overflow:hidden}
+.about__text h2{font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;margin-bottom:18px}
+.about__text p{color:var(--muted);margin-bottom:14px;max-width:620px}
+.about__stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px;padding-top:26px;border-top:1px solid var(--border)}
+.about__stats strong{display:block;font-size:26px;font-weight:700}
+.about__stats span{font-size:13px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filter{font-family:inherit;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.filter:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+.filter.is-active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.projects__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
+.project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}
+.project--wide{grid-column:span 2;display:grid;grid-template-columns:1.4fr 1fr}
+.project__media{background:linear-gradient(135deg,#1a1a1a,#262626);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:40px;color:rgba(255,255,255,.2);font-weight:700}
+.project--wide .project__media{min-height:100%}
+.project__media--link{text-decoration:none;color:inherit;cursor:pointer;transition:background .3s,transform .3s}
+.project__media--link:hover{background:linear-gradient(135deg,#1f2f18,#2f4a22);transform:scale(1.01)}
+.project__info{padding:22px}
+.project__index{font-size:12px;color:var(--accent);letter-spacing:.1em}
+.project__info h3{font-size:21px;margin:8px 0 10px;letter-spacing:-.02em}
+.project__info p{color:var(--muted);font-size:14px}
+.project__tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.project__tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
+.project__links{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
+.project__link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--accent);border-bottom:1px solid transparent;transition:.2s}
+.project__link:hover{border-color:var(--accent)}
+.project.is-hidden{display:none}
+.timeline__item{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--border)}
+.timeline__item:first-child{border-top:none}
+.timeline__date{font-size:14px;color:var(--muted)}
+.timeline__item h3{font-size:18px;margin-bottom:8px;letter-spacing:-.01em}
+.timeline__item p{color:var(--muted);font-size:15px;max-width:680px}
+.skills__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.skills__group h4{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:14px}
+.skills__group ul{list-style:none}
+.skills__group li{padding:9px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--muted)}
+.tg-card{display:flex;gap:20px;align-items:center;padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);transition:.25s;max-width:720px}
+.tg-card:hover{border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+.tg-card__avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2b5278,#1c3a57);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;flex-shrink:0}
+.tg-card__body h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.tg-card__body p{color:var(--muted);font-size:14px;margin-bottom:10px}
+.tg-card__cta{font-size:14px;font-weight:500;color:var(--accent)}
+.tg-posts{margin-top:24px;max-width:720px;display:flex;flex-direction:column;gap:16px}
+.contact__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.contact__item{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--border);border-radius:var(--radius);transition:.2s}
+.contact__item:hover{background:var(--card);border-color:rgba(255,255,255,.2)}
+.contact__item span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.contact__item strong{font-size:17px;font-weight:500}
+.footer{max-width:var(--max);margin:0 auto;padding:36px 24px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-top:1px solid var(--border)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media(max-width:760px){
+.nav__links{display:none}
+.hero{padding:70px 20px 60px}
+.section{padding:64px 20px}
+.about__grid{grid-template-columns:1fr}
+.about__stats{grid-template-columns:repeat(2,1fr)}
+.projects__grid{grid-template-columns:1fr}
+.project--wide{grid-column:span 1;grid-template-columns:1fr}
+.timeline__item{grid-template-columns:1fr;gap:8px}
+.skills__grid{grid-template-columns:1fr}
+.contact__grid{grid-template-columns:1fr}
+.tg-card{flex-direction:column;text-align:center;align-items:center}
+.footer{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="nav__logo">Волынов<span>.</span></a>
+  <nav class="nav__links">
+    <a href="#projects">Проекты</a>
+    <a href="#experience">Опыт</a>
+    <a href="#skills">Навыки</a>
+    <a href="#telegram">Telegram</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a href="#contact" class="nav__cta">Связаться</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero__badge">PORTFOLIO · UX/UI DESIGN</div>
+    <h1 class="hero__title">Денис<br>Волынов</h1>
+    <p class="hero__subtitle">Продуктовый и UX/UI дизайнер. 16+ лет в дизайне: брендинг, мобильные приложения, дизайн-системы и управление командой.</p>
+    <div class="hero__meta">
+      <span>Санкт-Петербург</span><span>•</span><span>Удалённо / гибрид</span><span>•</span><span>16+ лет опыта</span>
+    </div>
+    <div class="hero__actions">
+      <a href="#projects" class="btn btn--primary">Смотреть проекты</a>
+      <a href="https://t.me/Bombhulenath" target="_blank" rel="noopener" class="btn btn--ghost">Telegram</a>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section__label">01 — Обо мне</div>
+    <div class="about__grid">
+      <div class="about__photo">ДВ</div>
+      <div class="about__text">
+        <h2>Дизайн, который работает на метрики</h2>
+        <p>Арт-директор и UX/UI-дизайнер. Веду проекты от концепции до реализации: бренд-стратегия, визуальный язык, UX, дизайн-система и передача в разработку.</p>
+        <p>Запустил с нуля мобильное приложение Yolka Mobile (iOS, Android, web) и масштабировал его с рынка Испании на всю Европу. Использую AI-инструменты для ускорения работы с референсами и прототипами.</p>
+        <div class="about__stats">
+          <div><strong>100+</strong><span>продуктов и интерфейсов</span></div>
+          <div><strong>15</strong><span>CRM-систем</span></div>
+          <div><strong>25+</strong><span>личных кабинетов</span></div>
+          <div><strong>75+</strong><span>лендингов</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section__label">02 — Проекты</div>
+    <h2 class="section__title">Избранные работы</h2>
+    <div class="filters">
+      <button class="filter is-active" data-filter="all">Все</button>
+      <button class="filter" data-filter="products">Продукты</button>
+      <button class="filter" data-filter="sites">Сайты</button>
+      <button class="filter" data-filter="landings">Лендинги</button>
+      <button class="filter" data-filter="software">ПО</button>
+    </div>
+    <div class="projects__grid">
+
+      <article class="project" data-category="products">
+        <a class="project__media project__media--link" href="https://www.behance.net/gallery/260018851/UXUI-Case-YolkaApp" target="_blank" rel="noopener"><span>Yolka App</span></a>
+        <div class="project__info">
+          <span class="project__index">01 / 15 · Продукт</span>
+          <h3>Yolka App</h3>
+          <p>Мобильное приложение личного кабинета: UX/UI-кейс, сценарии и интерфейсы для iOS и Android.</p>
+          <div class="project__tags"><span>Mobile</span><span>UX/UI</span><span>App</span></div>
+          <div class="project__links">
+            <a class="project__link" href="yolka-app.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+            <a class="project__link" href="https://www.behance.net/gallery/260018851/UXUI-Case-YolkaApp" target="_blank" rel="noopener">Behance <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-category="sites">
+        <a class="project__media project__media--link" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener"><span>Yolka</span></a>
+        <div class="project__info">
+          <span class="project__index">02 / 15 · Сайт</span>
+          <h3>Yolka Mobile — сайт сервиса</h3>
+          <p>Сайт мобильного оператора в Испании: брендинг, посадочные страницы, тарифы и визуальный язык.</p>
+          <div class="project__tags"><span>Brand</span><span>Web</span><span>Site</span></div>
+          <div class="project__links">
+            <a class="project__link" href="yolka-site.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+            <a class="project__link" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener">Behance <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" data-category="products">
+        <div class="project__media">Sngg</div>
+        <div class="project__info">
+          <span class="project__index">11 / 15 · Продукт</span>
+          <h3>Sngg 2.0</h3>
+          <p>Редизайн продукта с многошаговыми сценариями.</p>
+          <div class="project__tags"><span>UX</span><span>Redesign</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="products">
+        <div class="project__media">Askona</div>
+        <div class="project__info">
+          <span class="project__index">15 / 15 · Продукт</span>
+          <h3>AskonaMed</h3>
+          <p>Медицинский сервис: интерфейсы и пользовательские сценарии.</p>
+          <div class="project__tags"><span>MedTech</span><span>UI/UX</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="sites">
+        <div class="project__media">АвтоВАЗ</div>
+        <div class="project__info">
+          <span class="project__index">10 / 15 · Сайт</span>
+          <h3>АвтоВАЗ</h3>
+          <p>Программа учёта технического обслуживания.</p>
+          <div class="project__tags"><span>Enterprise</span><span>UX</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="sites">
+        <div class="project__media">Газпром</div>
+        <div class="project__info">
+          <span class="project__index">14 / 15 · Сайт</span>
+          <h3>Газпром нефть / Лига ВУЗов</h3>
+          <p>Платформа онлайн-обучения.</p>
+          <div class="project__tags"><span>EdTech</span><span>Platform</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="sites">
+        <div class="project__media">РТС</div>
+        <div class="project__info">
+          <span class="project__index">09 / 15 · Сайт</span>
+          <h3>РосТеплоСтрой</h3>
+          <p>Корпоративный сайт и система заявок.</p>
+          <div class="project__tags"><span>Corporate</span><span>Web</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="landings">
+        <div class="project__media">Bahamas</div>
+        <div class="project__info">
+          <span class="project__index">06 / 15 · Лендинг</span>
+          <h3>Bahamas classifieds</h3>
+          <p>Промо-лендинг сервиса объявлений.</p>
+          <div class="project__tags"><span>Landing</span><span>Promo</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="landings">
+        <div class="project__media">E-Sim</div>
+        <div class="project__info">
+          <span class="project__index">08 / 15 · Лендинг</span>
+          <h3>E-Sim</h3>
+          <p>Лендинг для сервиса виртуальных SIM-карт.</p>
+          <div class="project__tags"><span>Landing</span><span>Telecom</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="landings">
+        <div class="project__media">Papyrus</div>
+        <div class="project__info">
+          <span class="project__index">04 / 15 · Лендинг</span>
+          <h3>Papyrus</h3>
+          <p>Посадочная страница продукта.</p>
+          <div class="project__tags"><span>Landing</span><span>UI</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="software">
+        <div class="project__media">VAIS</div>
+        <div class="project__info">
+          <span class="project__index">03 / 15 · ПО</span>
+          <h3>VAIS CRM</h3>
+          <p>CRM-система для управления продажами и клиентами.</p>
+          <div class="project__tags"><span>CRM</span><span>B2B</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="software">
+        <div class="project__media">OmniloTh</div>
+        <div class="project__info">
+          <span class="project__index">02 / 15 · ПО</span>
+          <h3>OmniloTh</h3>
+          <p>Внутренняя платформа с ролями и правами доступа.</p>
+          <div class="project__tags"><span>Enterprise</span><span>Platform</span></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="software">
+        <div class="project__media">Incarnet</div>
+        <div class="project__info">
+          <span class="project__index">05 / 15 · ПО</span>
+          <h3>Incarnet</h3>
+          <p>Личный кабинет с дашбордами и отчётами.</p>
+          <div class="project__tags"><span>Dashboard</span><span>UI/UX</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section__label">03 — Опыт</div>
+    <h2 class="section__title">Опыт работы</h2>
+    <div class="timeline">
+      <div class="timeline__item">
+        <span class="timeline__date">Сен 2019 — Окт 2026</span>
+        <div>
+          <h3>Юнион Лаб · Продуктовый дизайнер / ведущий UX/UI</h3>
+          <p>100+ продуктов и интерфейсов: B2B/Enterprise, мобильные приложения, e-commerce, брендинг. Yolka Mobile, дизайн-система, 15 CRM, 25+ личных кабинетов.</p>
+        </div>
+      </div>
+      <div class="timeline__item">
+        <span class="timeline__date">Дек 2018 — Авг 2019</span>
+        <div>
+          <h3>Serenity · Коммуникационный дизайнер / web-дизайнер</h3>
+          <p>Презентации, рекламные материалы, макеты интерфейсов, лендинги, логотипы.</p>
+        </div>
+      </div>
+      <div class="timeline__item">
+        <span class="timeline__date">Фев 2016 — Ноя 2018</span>
+        <div>
+          <h3>Клиника доброго маркетолога №1 · Арт-директор / UX/UI</h3>
+          <p>12 фирменных стилей, брендинг для 8 клиентов, команда из 5 дизайнеров, рост эффективности на 40%.</p>
+        </div>
+      </div>
+      <div class="timeline__item">
+        <span class="timeline__date">Мар 2015 — Фев 2016</span>
+        <div>
+          <h3>Фриланс · Веб-дизайнер</h3>
+          <p>25+ проектов по веб-дизайну, 10+ фирменных стилей, интерфейсы мобильных приложений.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section__label">04 — Навыки</div>
+    <h2 class="section__title">Навыки и инструменты</h2>
+    <div class="skills__grid">
+      <div class="skills__group">
+        <h4>Design</h4>
+        <ul><li>Web / UI / UX</li><li>Design System</li><li>Interaction Design</li><li>Branding</li><li>Typography</li><li>Layout</li></ul>
+      </div>
+      <div class="skills__group">
+        <h4>Tools</h4>
+        <ul><li>Figma</li><li>Framer</li><li>Notion</li><li>Photoshop / Illustrator</li><li>After Effects / InDesign</li><li>Webflow</li></ul>
+      </div>
+      <div class="skills__group">
+        <h4>Прочее</h4>
+        <ul><li>AI-прототипирование</li><li>Low-code / no-code</li><li>Управление командой</li><li>Исследования и редизайн</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="telegram">
+    <div class="section__label">05 — Telegram</div>
+    <h2 class="section__title">Дизайн-заметки</h2>
+    <a class="tg-card" href="https://t.me/jesign_live" target="_blank" rel="noopener">
+      <div class="tg-card__avatar">J</div>
+      <div class="tg-card__body">
+        <h3>~ Jesign ~</h3>
+        <p>Канал образовательно-просветительского характера о графическом дизайне во всех его проявлениях.</p>
+        <span class="tg-card__cta">Читать канал в Telegram ↗</span>
+      </div>
+    </a>
+    <div class="tg-posts">
+      <script async src="https://telegram.org/js/telegram-widget.js?24" data-telegram-post="jesign_live/310" data-width="100%"></script>
+      <script async src="https://telegram.org/js/telegram-widget.js?24" data-telegram-post="jesign_live/309" data-width="100%"></script>
+      <script async src="https://telegram.org/js/telegram-widget.js?24" data-telegram-post="jesign_live/249" data-width="100%"></script>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section__label">06 — Контакты</div>
+    <h2 class="section__title">Давайте работать вместе</h2>
+    <div class="contact__grid">
+      <a href="tel:+79992461889" class="contact__item"><span>Телефон</span><strong>+7 999 246-18-89</strong></a>
+      <a href="mailto:jesus-superstar@yandex.ru" class="contact__item"><span>Email</span><strong>jesus-superstar@yandex.ru</strong></a>
+      <a href="https://t.me/Bombhulenath" target="_blank" rel="noopener" class="contact__item"><span>Telegram</span><strong>@Bombhulenath</strong></a>
+      <a href="https://www.behance.net/" target="_blank" rel="noopener" class="contact__item"><span>Behance</span><strong>Профиль на Behance</strong></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 Денис Волынов</span>
+  <span>UX/UI & Product Designer</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.section, .project, .timeline__item').forEach((el) => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+const filters = document.querySelectorAll('.filter');
+const projects = document.querySelectorAll('.project');
+filters.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    filters.forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    const cat = btn.dataset.filter;
+    projects.forEach((p) => {
+      const match = cat === 'all' || p.dataset.category === cat;
+      p.classList.toggle('is-hidden', !match);
+    });
+  });
+});
+</script>
+</body>
+</html>
