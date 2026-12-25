@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yolka Mobile — сайт сервиса · Денис Волынов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#151515;--text:#f5f5f5;--muted:#9a9a9a;--accent:#ffd166;--border:rgba(255,255,255,.08);--radius:18px;--max:900px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:28px 0;transition:.2s}
+.back:hover{color:var(--text)}
+.hero{padding:20px 0 40px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--border);padding:8px 14px;border-radius:999px;margin-bottom:24px}
+h1{font-size:clamp(40px,8vw,80px);line-height:1;font-weight:800;letter-spacing:-.04em;margin-bottom:20px}
+.lead{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:640px;margin-bottom:28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
+.cover{margin:20px 0 0;aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#132a2a,#1f4a45);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:rgba(255,255,255,.3)}
+.block{padding:56px 0;border-top:1px solid var(--border)}
+.block h2{font-size:clamp(24px,4vw,36px);letter-spacing:-.02em;margin-bottom:18px}
+.block p{color:var(--muted);margin-bottom:14px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.stat strong{display:block;font-size:28px;font-weight:700;color:var(--text)}
+.stat span{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 26px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:500;transition:.2s}
+.btn:hover{background:var(--accent)}
+.footer{padding:40px 0;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" class="back">← Назад к портфолио</a>
+  <section class="hero">
+    <div class="badge">САЙТ · СЕРВИС В ИСПАНИИ</div>
+    <h1>Yolka Mobile</h1>
+    <p class="lead">Сайт мобильного оператора в Испании: брендинг, посадочные страницы, тарифы и визуальный язык.</p>
+    <div class="meta"><span>Роль: UX/UI и бренд-дизайн</span><span>•</span><span>Веб-сайт</span><span>•</span><span>Юнион Лаб</span></div>
+    <div class="tags"><span>Brand</span><span>Web</span><span>Site</span><span>E-commerce</span></div>
+    <div class="cover">Yolka Mobile</div>
+  </section>
+
+  <section class="block">
+    <h2>О проекте</h2>
+    <p>Yolka Mobile — сервис мобильного оператора в Испании. Сайт выполняет роль основной точки входа: знакомит с тарифами, объясняет преимущества и ведёт пользователя к подключению.</p>
+    <p>Проект объединяет брендинг, рекламные материалы и сайт в единый визуальный язык: от главной страницы до карточек тарифов.</p>
+  </section>
+
+  <section class="block">
+    <h2>Задача</h2>
+    <p>Показать тарифы так, чтобы выбор был понятным с первого экрана. Упростить путь до подключения, сократить количество шагов и сохранить единый стиль на всех страницах сервиса.</p>
+  </section>
+
+  <section class="block">
+    <h2>Решение</h2>
+    <p>На главной странице вынесены самые популярные тарифы — смена тарифа сократилась с 8 до 2 шагов. Решения принимались на основе обратной связи пользователей и статистики (устройства, регионы, популярность тарифов).</p>
+    <p>Визуальный язык построен на контрастной типографике и акцентном цвете бренда; посадочные страницы и рекламные материалы используют общие компоненты и паттерны.</p>
+  </section>
+
+  <section class="block">
+    <h2>Результаты</h2>
+    <div class="grid">
+      <div class="stat"><strong>8 → 2</strong><span>шага до смены тарифа</span></div>
+      <div class="stat"><strong>+40%</strong><span>скорость создания лендингов</span></div>
+      <div class="stat"><strong>Европа</strong><span>масштабирование с рынка Испании</span></div>
+    </div>
+    <a class="btn" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener">Смотреть кейс на Behance ↗</a>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Денис Волынов</span>
+    <span><a href="index.html">Портфолио</a> · <a href="https://t.me/Bombhulenath" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:jesus-superstar@yandex.ru">Email</a></span>
+  </footer>
+</div>
+</body>
+</html>
