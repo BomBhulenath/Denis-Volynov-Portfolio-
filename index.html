@@ -49,9 +49,7 @@ a{color:inherit;text-decoration:none}
 .projects__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .project{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
 .project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}
-.project--wide{grid-column:span 2;display:grid;grid-template-columns:1.4fr 1fr}
-.project__media{background:linear-gradient(135deg,#1a1a1a,#262626);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:40px;color:rgba(255,255,255,.2);font-weight:700}
-.project--wide .project__media{min-height:100%}
+.project__media{background:linear-gradient(135deg,#1a1a1a,#262626);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,.22);font-weight:700}
 .project__media--link{text-decoration:none;color:inherit;cursor:pointer;transition:background .3s,transform .3s}
 .project__media--link:hover{background:linear-gradient(135deg,#1f2f18,#2f4a22);transform:scale(1.01)}
 .project__info{padding:22px}
@@ -95,7 +93,6 @@ a{color:inherit;text-decoration:none}
 .about__grid{grid-template-columns:1fr}
 .about__stats{grid-template-columns:repeat(2,1fr)}
 .projects__grid{grid-template-columns:1fr}
-.project--wide{grid-column:span 1;grid-template-columns:1fr}
 .timeline__item{grid-template-columns:1fr;gap:8px}
 .skills__grid{grid-template-columns:1fr}
 .contact__grid{grid-template-columns:1fr}
@@ -158,14 +155,13 @@ a{color:inherit;text-decoration:none}
       <button class="filter" data-filter="products">Продукты</button>
       <button class="filter" data-filter="sites">Сайты</button>
       <button class="filter" data-filter="landings">Лендинги</button>
-      <button class="filter" data-filter="software">ПО</button>
     </div>
     <div class="projects__grid">
 
       <article class="project" data-category="products">
-        <a class="project__media project__media--link" href="https://www.behance.net/gallery/260018851/UXUI-Case-YolkaApp" target="_blank" rel="noopener"><span>Yolka App</span></a>
+        <a class="project__media project__media--link" href="yolka-app.html"><span>Yolka App</span></a>
         <div class="project__info">
-          <span class="project__index">01 / 15 · Продукт</span>
+          <span class="project__index">01 · Продукт</span>
           <h3>Yolka App</h3>
           <p>Мобильное приложение личного кабинета: UX/UI-кейс, сценарии и интерфейсы для iOS и Android.</p>
           <div class="project__tags"><span>Mobile</span><span>UX/UI</span><span>App</span></div>
@@ -177,9 +173,9 @@ a{color:inherit;text-decoration:none}
       </article>
 
       <article class="project" data-category="sites">
-        <a class="project__media project__media--link" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener"><span>Yolka</span></a>
+        <a class="project__media project__media--link" href="yolka-site.html"><span>Yolka</span></a>
         <div class="project__info">
-          <span class="project__index">02 / 15 · Сайт</span>
+          <span class="project__index">02 · Сайт</span>
           <h3>Yolka Mobile — сайт сервиса</h3>
           <p>Сайт мобильного оператора в Испании: брендинг, посадочные страницы, тарифы и визуальный язык.</p>
           <div class="project__tags"><span>Brand</span><span>Web</span><span>Site</span></div>
@@ -190,113 +186,42 @@ a{color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <article class="project" data-category="products">
-        <div class="project__media">Sngg</div>
-        <div class="project__info">
-          <span class="project__index">11 / 15 · Продукт</span>
-          <h3>Sngg 2.0</h3>
-          <p>Редизайн продукта с многошаговыми сценариями.</p>
-          <div class="project__tags"><span>UX</span><span>Redesign</span></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="products">
-        <div class="project__media">Askona</div>
-        <div class="project__info">
-          <span class="project__index">15 / 15 · Продукт</span>
-          <h3>AskonaMed</h3>
-          <p>Медицинский сервис: интерфейсы и пользовательские сценарии.</p>
-          <div class="project__tags"><span>MedTech</span><span>UI/UX</span></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="sites">
-        <div class="project__media">АвтоВАЗ</div>
-        <div class="project__info">
-          <span class="project__index">10 / 15 · Сайт</span>
-          <h3>АвтоВАЗ</h3>
-          <p>Программа учёта технического обслуживания.</p>
-          <div class="project__tags"><span>Enterprise</span><span>UX</span></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="sites">
-        <div class="project__media">Газпром</div>
-        <div class="project__info">
-          <span class="project__index">14 / 15 · Сайт</span>
-          <h3>Газпром нефть / Лига ВУЗов</h3>
-          <p>Платформа онлайн-обучения.</p>
-          <div class="project__tags"><span>EdTech</span><span>Platform</span></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="sites">
-        <div class="project__media">РТС</div>
-        <div class="project__info">
-          <span class="project__index">09 / 15 · Сайт</span>
-          <h3>РосТеплоСтрой</h3>
-          <p>Корпоративный сайт и система заявок.</p>
-          <div class="project__tags"><span>Corporate</span><span>Web</span></div>
-        </div>
-      </article>
-
       <article class="project" data-category="landings">
-        <div class="project__media">Bahamas</div>
+        <a class="project__media project__media--link" href="esim.html"><span>E-Sim</span></a>
         <div class="project__info">
-          <span class="project__index">06 / 15 · Лендинг</span>
-          <h3>Bahamas classifieds</h3>
-          <p>Промо-лендинг сервиса объявлений.</p>
-          <div class="project__tags"><span>Landing</span><span>Promo</span></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="landings">
-        <div class="project__media">E-Sim</div>
-        <div class="project__info">
-          <span class="project__index">08 / 15 · Лендинг</span>
+          <span class="project__index">03 · Лендинг</span>
           <h3>E-Sim</h3>
-          <p>Лендинг для сервиса виртуальных SIM-карт.</p>
+          <p>Мобильная связь под контролем: сервис виртуальных SIM-карт.</p>
           <div class="project__tags"><span>Landing</span><span>Telecom</span></div>
+          <div class="project__links">
+            <a class="project__link" href="esim.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </article>
 
-      <article class="project" data-category="landings">
-        <div class="project__media">Papyrus</div>
+      <article class="project" data-category="products">
+        <a class="project__media project__media--link" href="valo.html"><span>VALO</span></a>
         <div class="project__info">
-          <span class="project__index">04 / 15 · Лендинг</span>
-          <h3>Papyrus</h3>
-          <p>Посадочная страница продукта.</p>
-          <div class="project__tags"><span>Landing</span><span>UI</span></div>
+          <span class="project__index">04 · Продукт</span>
+          <h3>VALO</h3>
+          <p>Концепт выборщика апартаментов: интерфейс подбора и сравнения вариантов.</p>
+          <div class="project__tags"><span>Concept</span><span>UX/UI</span></div>
+          <div class="project__links">
+            <a class="project__link" href="valo.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </article>
 
-      <article class="project" data-category="software">
-        <div class="project__media">VAIS</div>
+      <article class="project" data-category="products">
+        <a class="project__media project__media--link" href="vr360.html"><span>IN/EX VR</span></a>
         <div class="project__info">
-          <span class="project__index">03 / 15 · ПО</span>
-          <h3>VAIS CRM</h3>
-          <p>CRM-система для управления продажами и клиентами.</p>
-          <div class="project__tags"><span>CRM</span><span>B2B</span></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="software">
-        <div class="project__media">OmniloTh</div>
-        <div class="project__info">
-          <span class="project__index">02 / 15 · ПО</span>
-          <h3>OmniloTh</h3>
-          <p>Внутренняя платформа с ролями и правами доступа.</p>
-          <div class="project__tags"><span>Enterprise</span><span>Platform</span></div>
-        </div>
-      </article>
-
-      <article class="project" data-category="software">
-        <div class="project__media">Incarnet</div>
-        <div class="project__info">
-          <span class="project__index">05 / 15 · ПО</span>
-          <h3>Incarnet</h3>
-          <p>Личный кабинет с дашбордами и отчётами.</p>
-          <div class="project__tags"><span>Dashboard</span><span>UI/UX</span></div>
+          <span class="project__index">05 · Продукт</span>
+          <h3>IN/EX ИНТЕРЬЕРЫ В ФОРМАТЕ VR 360°</h3>
+          <p>Интерьеры в формате VR 360°: визуализация и интерактивный просмотр.</p>
+          <div class="project__tags"><span>VR</span><span>360°</span><span>Visual</span></div>
+          <div class="project__links">
+            <a class="project__link" href="vr360.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </article>
 
@@ -382,7 +307,7 @@ a{color:inherit;text-decoration:none}
       <a href="tel:+79992461889" class="contact__item"><span>Телефон</span><strong>+7 999 246-18-89</strong></a>
       <a href="mailto:jesus-superstar@yandex.ru" class="contact__item"><span>Email</span><strong>jesus-superstar@yandex.ru</strong></a>
       <a href="https://t.me/Bombhulenath" target="_blank" rel="noopener" class="contact__item"><span>Telegram</span><strong>@Bombhulenath</strong></a>
-      <a href="https://www.behance.net/" target="_blank" rel="noopener" class="contact__item"><span>Behance</span><strong>Профиль на Behance</strong></a>
+      <a href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" class="contact__item"><span>Behance</span><strong>behance.net/jesus-supe2498</strong></a>
     </div>
   </section>
 </main>
