@@ -8,48 +8,135 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--card:#151515;--text:#f5f5f5;--muted:#9a9a9a;--accent:#ffd166;--border:rgba(255,255,255,.08);--radius:18px;--max:960px}
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#101010;
+  --ink:#f5f5f5;
+  --muted:#b3b3b3;
+  --accent:#ffd166;
+  --accent-2:#c98a2e;
+  --line:rgba(255,255,255,.1);
+  --radius:20px;
+  --max:960px;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{font-family:'Inter',-apple-system,sans-serif;background:transparent;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:transparent;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+
+/* ФОН: движущиеся градиенты — как на главной */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  --x: calc(var(--posX, 0) * 1px);
+  --y: calc(var(--posY, 0) * 1px);
+  background-image:
+    linear-gradient(115deg, rgb(211 255 215), rgb(0 0 0)),
+    radial-gradient(90% 100% at calc(50% + var(--x)) calc(0% + var(--y)), rgb(200 200 200), rgb(22 0 45)),
+    radial-gradient(100% 100% at calc(80% - var(--x)) calc(0% - var(--y)), rgb(250 255 0), rgb(36 0 0)),
+    radial-gradient(150% 210% at calc(100% + var(--x)) calc(0% + var(--y)), rgb(20 175 125), rgb(0 10 255)),
+    radial-gradient(100% 100% at calc(100% - var(--x)) calc(30% - var(--y)), rgb(255 77 0), rgb(0 200 255)),
+    linear-gradient(60deg, rgb(255 0 0), rgb(120 86 255));
+  background-blend-mode: overlay, overlay, difference, difference, difference, normal;
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:rgba(10,10,10,.55);
+  backdrop-filter:blur(2px);
+}
+
+/* ХЕДЕР — плашка */
+.nav{
+  position:sticky;
+  top:10px;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:var(--max);
+  width:calc(100% - 32px);
+  margin:0 auto;
+  padding:16px 24px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(10,10,10,.78);
+  backdrop-filter:blur(12px);
+}
+.nav__logo{font-weight:800;letter-spacing:-.03em}
+.nav__logo span{color:var(--accent)}
+.nav__cta{font-size:14px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;transition:.2s}
+.nav__cta:hover{background:var(--ink);color:var(--bg)}
+
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:28px 0;transition:.2s}
-.back:hover{color:var(--text)}
-.hero{padding:20px 0 40px}
-.badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--border);padding:8px 14px;border-radius:999px;margin-bottom:24px}
-h1{font-size:clamp(40px,8vw,80px);line-height:1;font-weight:900;letter-spacing:-.04em;margin-bottom:20px}
-.lead{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:640px;margin-bottom:28px}
+
+/* HERO */
+.hero{padding:90px 0 40px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--line);padding:8px 14px;border-radius:999px;margin-bottom:24px}
+h1{font-size:clamp(48px,9vw,110px);line-height:.9;font-weight:900;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:22px}
+.lead{font-size:clamp(16px,2.2vw,22px);color:var(--muted);max-width:680px;margin-bottom:28px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:20px}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
-.cover{margin:20px 0 0;aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#0f3a34,#0a5a4a);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:rgba(255,255,255,.3);overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block}
-.block{padding:56px 0;border-top:1px solid var(--border)}
-.block h2{font-size:clamp(24px,4vw,36px);letter-spacing:-.02em;margin-bottom:18px}
-.block h3{font-size:18px;margin:26px 0 10px}
-.block p{color:var(--muted);margin-bottom:14px;max-width:720px}
-.list{list-style:none;margin:14px 0 0;padding:0;max-width:720px}
-.list li{position:relative;padding:8px 0 8px 22px;color:var(--muted);border-bottom:1px solid var(--border)}
-.list li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* Блоки */
+.block{padding:70px 0;border-top:1px solid var(--line)}
+.block h2{font-size:clamp(28px,4.6vw,52px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;font-weight:900;margin-bottom:20px}
+.block p{color:var(--muted);margin-bottom:14px;max-width:720px;font-size:17px}
+
+/* Картинки: без рамок, высота по исходнику */
+.figure{margin:28px 0 0;display:block}
+.figure img{display:block;width:100%;height:auto;border-radius:16px;border:0;box-shadow:none}
+
+/* Цифры */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
-.stat strong{display:block;font-size:28px;font-weight:800;color:var(--text)}
+.stat{background:rgba(10,10,10,.55);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.stat strong{display:block;font-size:32px;font-weight:900;letter-spacing:-.03em}
 .stat span{font-size:13px;color:var(--muted)}
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
-.shot{aspect-ratio:4/3;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,#161616,#242424);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.25);font-size:14px;text-align:center;padding:16px;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Палитра */
 .palette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
-.swatch{border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:11px}
+.swatch{border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:11px;background:rgba(10,10,10,.4)}
 .swatch i{display:block;height:86px}
 .swatch span{display:block;padding:8px 10px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 26px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;transition:.2s}
-.btn:hover{background:var(--accent)}
-.footer{padding:40px 0;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.palette{grid-template-columns:repeat(2,1fr)}.footer{flex-direction:column}}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:16px 28px;border-radius:999px;font-size:15px;font-weight:600;transition:.2s;border:1px solid transparent}
+.btn--primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a0a0a}
+.btn--primary:hover{background:var(--ink);color:var(--bg)}
+
+/* Назад */
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:24px 0 0;transition:.2s}
+.back:hover{color:var(--text)}
+
+/* Футер */
+.footer{max-width:var(--max);margin:0 auto;padding:36px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+@media(max-width:860px){
+  .nav{width:calc(100% - 20px);padding:14px 18px}
+  .wrap{padding:0 20px}
+  .hero{padding:70px 0 30px}
+  .block{padding:56px 0}
+  .grid{grid-template-columns:1fr}
+  .palette{grid-template-columns:repeat(2,1fr)}
+  .footer{flex-direction:column}
+}
 </style>
 </head>
 <body>
+
+<div class="bg" id="bg" aria-hidden="true"></div>
+<div class="overlay" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="index.html" class="nav__logo">Волынов<span>.</span></a>
+  <a href="index.html#projects" class="nav__cta">К проектам</a>
+</header>
+
 <div class="wrap">
   <a href="index.html" class="back">← Назад к портфолио</a>
 
@@ -59,38 +146,44 @@ h1{font-size:clamp(40px,8vw,80px);line-height:1;font-weight:900;letter-spacing:-
     <p class="lead">Сайт мобильного оператора в Испании: брендинг, посадочные страницы, тарифы и визуальный язык.</p>
     <div class="meta"><span>Роль: UX/UI и бренд-дизайн</span><span>•</span><span>Веб-сайт</span><span>•</span><span>Юнион Лаб</span></div>
     <div class="tags"><span>Brand</span><span>Web</span><span>Site</span><span>E-commerce</span></div>
-    <div class="cover">
+    <figure class="figure">
       <img src="yolka-site-cover.jpg" alt="Yolka Mobile — сайт сервиса" />
-    </div>
+    </figure>
   </section>
 
   <section class="block">
     <h2>Задача</h2>
     <p>Перед нами стояла амбициозная задача — создать мобильного оператора в Испании с чистого листа. Проект требовал глубокого погружения в рынок, понимания потребностей потенциальных пользователей и создания интуитивно понятного и привлекательного продукта.</p>
     <p>На первом этапе мы провели масштабное исследование и аналитику рынка мобильной связи Испании, изучили конкурентов, их сильные и слабые стороны, а также определили целевую аудиторию. Особое внимание уделялось предпочтениям пользователей, их ожиданиям от мобильного оператора и существующим проблемам, которые мы могли бы решить.</p>
-  </section>
-
-  <section class="block">
-    <h2>Дизайн</h2>
-    <p>На следующем этапе был разработан концепт дизайна, отражающий ценности и позиционирование нового оператора. Мы предложили несколько вариантов дизайна, из которых был выбран наиболее удачный, сочетающий в себе современный стиль, удобство использования и соответствие испанской культуре.</p>
-    <p>После утверждения концепта дизайна мы приступили к масштабированию его на все страницы и элементы приложения и веб-сайта, обеспечивая единообразие стиля и интуитивно понятную навигацию. Параллельно велась работа над контентом, адаптированным для испанской аудитории.</p>
+    <figure class="figure">
+      <img src="yolka-site-01.jpg" alt="Задача" />
+    </figure>
   </section>
 
   <section class="block">
     <h2>Прототип</h2>
     <p>Результаты исследования легли в основу разработки юзер-флоу — детальной схемы взаимодействия пользователя с приложением и веб-сайтом оператора. Мы продумали каждый шаг, от первого знакомства с брендом до активации SIM-карты и управления тарифным планом.</p>
     <p>На основе юзер-флоу был создан кликабельный прототип, позволяющий протестировать логику и удобство использования интерфейса. Мы провели серию юзабилити-тестов с участием представителей целевой аудитории, чтобы выявить проблемные места и внести необходимые корректировки.</p>
+    <figure class="figure">
+      <img src="yolka-site-02.jpg" alt="Прототип" />
+    </figure>
+  </section>
+
+  <section class="block">
+    <h2>Дизайн</h2>
+    <p>На следующем этапе был разработан концепт дизайна, отражающий ценности и позиционирование нового оператора. Мы предложили несколько вариантов дизайна, из которых был выбран наиболее удачный, сочетающий в себе современный стиль, удобство использования и соответствие испанской культуре.</p>
+    <p>После утверждения концепта дизайна мы приступили к масштабированию его на все страницы и элементы приложения и веб-сайта, обеспечивая единообразие стиля и интуитивно понятную навигацию. Параллельно велась работа над контентом, адаптированным для испанской аудитории.</p>
+    <figure class="figure">
+      <img src="yolka-site-03.jpg" alt="Дизайн" />
+    </figure>
   </section>
 
   <section class="block">
     <h2>Экраны</h2>
     <p>Ключевые экраны сайта и личного кабинета: главная, тарифы, подключение, активация SIM, личный кабинет.</p>
-    <div class="shots">
-      <div class="shot"><img src="yolka-site-01.jpg" alt="Главная страница" /></div>
-      <div class="shot"><img src="yolka-site-02.jpg" alt="Тарифы" /></div>
-      <div class="shot"><img src="yolka-site-03.jpg" alt="Личный кабинет" /></div>
-      <div class="shot"><img src="yolka-site-04.jpg" alt="Активация SIM" /></div>
-    </div>
+    <figure class="figure">
+      <img src="yolka-site-04.jpg" alt="Экраны" />
+    </figure>
   </section>
 
   <section class="block">
@@ -111,13 +204,28 @@ h1{font-size:clamp(40px,8vw,80px);line-height:1;font-weight:900;letter-spacing:-
       <div class="stat"><strong>+40%</strong><span>скорость создания лендингов</span></div>
       <div class="stat"><strong>Европа</strong><span>масштабирование с рынка Испании</span></div>
     </div>
-    <a class="btn" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener">Смотреть кейс на Behance ↗</a>
+    <figure class="figure">
+      <img src="yolka-site-05.jpg" alt="Результаты" />
+    </figure>
+    <a class="btn btn--primary" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener">Смотреть кейс на Behance ↗</a>
   </section>
-
-  <footer class="footer">
-    <span>© 2026 Денис Волынов</span>
-    <span><a href="index.html">Портфолио</a> · <a href="https://t.me/Bombhulenath" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:jesus-superstar@yandex.ru">Email</a></span>
-  </footer>
 </div>
+
+<footer class="footer">
+  <span>© 2026 Денис Волынов</span>
+  <span><a href="index.html">Портфолио</a> · <a href="https://t.me/Bombhulenath" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:jesus-superstar@yandex.ru">Email</a></span>
+</footer>
+
+<script>
+const bg = document.getElementById('bg');
+if (bg) {
+  window.addEventListener('pointermove', (e) => {
+    const { clientX: x, clientY: y } = e;
+    const { top: t, left: l, width: w, height: h } = bg.getBoundingClientRect();
+    bg.style.setProperty('--posX', x - l - w / 2);
+    bg.style.setProperty('--posY', y - t - h / 2);
+  });
+}
+</script>
 </body>
 </html>
