@@ -11,9 +11,38 @@
 <style>
 :root{--bg:#0a0a0a;--card:#151515;--text:#f5f5f5;--muted:#9a9a9a;--accent:#ffd166;--border:rgba(255,255,255,.08);--radius:18px;--max:1120px}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:transparent;color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+
+/* Анимационный фон */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+  background:
+    radial-gradient(600px circle at calc(20% + var(--scroll,0) * 30%) calc(15% + var(--scroll,0) * 20%), rgba(255,209,102,.07), transparent 60%),
+    radial-gradient(700px circle at calc(80% - var(--scroll,0) * 25%) calc(70% - var(--scroll,0) * 15%), rgba(90,140,255,.06), transparent 60%);
+}
+.bg::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size:28px 28px;
+  opacity:.55;
+  transform:translateY(calc(var(--scroll,0) * -40px));
+  transition:transform .1s linear;
+}
+.bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 0%, transparent 0%, rgba(10,10,10,.55) 70%, var(--bg) 100%);
+}
+
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:18px 24px;backdrop-filter:blur(12px);background:rgba(10,10,10,.7)}
 .nav__logo{font-weight:700;letter-spacing:-.02em}
 .nav__logo span{color:var(--accent)}
@@ -108,9 +137,8 @@ a{color:inherit;text-decoration:none}
 .contact__item strong{font-size:17px;font-weight:500}
 .footer{max-width:var(--max);margin:0 auto;padding:36px 24px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-top:1px solid var(--border)}
 
-/* Контент виден по умолчанию */
+/* Контент видим по умолчанию */
 .reveal{opacity:1;transform:none}
-/* Анимация включается только если скрипт добавил .js-ready */
 html.js-ready .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
 html.js-ready .reveal.is-visible{opacity:1;transform:none}
 
@@ -130,6 +158,8 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
 </style>
 </head>
 <body>
+
+<div class="bg" aria-hidden="true"></div>
 
 <header class="nav">
   <a href="#top" class="nav__logo">Волынов<span>.</span></a>
@@ -483,7 +513,7 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
 </footer>
 
 <script>
-// Включаем анимацию только если JS работает и IntersectionObserver доступен
+// Анимация появления — только если JS и IntersectionObserver работают
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('js-ready');
 
@@ -501,7 +531,6 @@ if ('IntersectionObserver' in window) {
     observer.observe(el);
   });
 
-  // Страховка: через 1.2с показать всё, что уже в зоне видимости
   setTimeout(() => {
     document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
       const rect = el.getBoundingClientRect();
@@ -510,6 +539,23 @@ if ('IntersectionObserver' in window) {
   }, 1200);
 }
 
+// Реакция фона на скролл
+let ticking = false;
+function updateScroll(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? window.scrollY / max : 0;
+  document.documentElement.style.setProperty('--scroll', p.toFixed(3));
+  ticking = false;
+}
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(updateScroll);
+  }
+}, { passive: true });
+updateScroll();
+
+// Фильтры проектов
 const filters = document.querySelectorAll('.filter');
 const projects = document.querySelectorAll('.project');
 filters.forEach((btn) => {
