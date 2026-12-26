@@ -6,39 +6,53 @@
 <title>Yolka Mobile — сайт сервиса · Денис Волынов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--card:#151515;--text:#f5f5f5;--muted:#9a9a9a;--accent:#ffd166;--border:rgba(255,255,255,.08);--radius:18px;--max:900px}
+:root{--bg:#0a0a0a;--card:#151515;--text:#f5f5f5;--muted:#9a9a9a;--accent:#ffd166;--border:rgba(255,255,255,.08);--radius:18px;--max:960px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;background:transparent;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:28px 0;transition:.2s}
 .back:hover{color:var(--text)}
 .hero{padding:20px 0 40px}
 .badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--border);padding:8px 14px;border-radius:999px;margin-bottom:24px}
-h1{font-size:clamp(40px,8vw,80px);line-height:1;font-weight:800;letter-spacing:-.04em;margin-bottom:20px}
+h1{font-size:clamp(40px,8vw,80px);line-height:1;font-weight:900;letter-spacing:-.04em;margin-bottom:20px}
 .lead{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:640px;margin-bottom:28px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:20px}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
 .tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
-.cover{margin:20px 0 0;aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#132a2a,#1f4a45);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:rgba(255,255,255,.3)}
+.cover{margin:20px 0 0;aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#0f3a34,#0a5a4a);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:rgba(255,255,255,.3);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
 .block{padding:56px 0;border-top:1px solid var(--border)}
 .block h2{font-size:clamp(24px,4vw,36px);letter-spacing:-.02em;margin-bottom:18px}
-.block p{color:var(--muted);margin-bottom:14px;max-width:680px}
+.block h3{font-size:18px;margin:26px 0 10px}
+.block p{color:var(--muted);margin-bottom:14px;max-width:720px}
+.list{list-style:none;margin:14px 0 0;padding:0;max-width:720px}
+.list li{position:relative;padding:8px 0 8px 22px;color:var(--muted);border-bottom:1px solid var(--border)}
+.list li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
-.stat strong{display:block;font-size:28px;font-weight:700;color:var(--text)}
+.stat strong{display:block;font-size:28px;font-weight:800;color:var(--text)}
 .stat span{font-size:13px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 26px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:500;transition:.2s}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.shot{aspect-ratio:4/3;border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,#161616,#242424);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.25);font-size:14px;text-align:center;padding:16px;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.swatch{border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:11px}
+.swatch i{display:block;height:86px}
+.swatch span{display:block;padding:8px 10px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 26px;border-radius:999px;background:var(--text);color:var(--bg);font-weight:600;transition:.2s}
 .btn:hover{background:var(--accent)}
 .footer{padding:40px 0;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.footer{flex-direction:column}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.palette{grid-template-columns:repeat(2,1fr)}.footer{flex-direction:column}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a href="index.html" class="back">← Назад к портфолио</a>
+
   <section class="hero">
     <div class="badge">САЙТ · СЕРВИС В ИСПАНИИ</div>
     <h1>Yolka Mobile</h1>
@@ -49,20 +63,43 @@ h1{font-size:clamp(40px,8vw,80px);line-height:1;font-weight:800;letter-spacing:-
   </section>
 
   <section class="block">
-    <h2>О проекте</h2>
-    <p>Yolka Mobile — сервис мобильного оператора в Испании. Сайт выполняет роль основной точки входа: знакомит с тарифами, объясняет преимущества и ведёт пользователя к подключению.</p>
-    <p>Проект объединяет брендинг, рекламные материалы и сайт в единый визуальный язык: от главной страницы до карточек тарифов.</p>
-  </section>
-
-  <section class="block">
     <h2>Задача</h2>
-    <p>Показать тарифы так, чтобы выбор был понятным с первого экрана. Упростить путь до подключения, сократить количество шагов и сохранить единый стиль на всех страницах сервиса.</p>
+    <p>Перед нами стояла амбициозная задача — создать мобильного оператора в Испании с чистого листа. Проект требовал глубокого погружения в рынок, понимания потребностей потенциальных пользователей и создания интуитивно понятного и привлекательного продукта.</p>
+    <p>На первом этапе мы провели масштабное исследование и аналитику рынка мобильной связи Испании, изучили конкурентов, их сильные и слабые стороны, а также определили целевую аудиторию. Особое внимание уделялось предпочтениям пользователей, их ожиданиям от мобильного оператора и существующим проблемам, которые мы могли бы решить.</p>
   </section>
 
   <section class="block">
-    <h2>Решение</h2>
-    <p>На главной странице вынесены самые популярные тарифы — смена тарифа сократилась с 8 до 2 шагов. Решения принимались на основе обратной связи пользователей и статистики (устройства, регионы, популярность тарифов).</p>
-    <p>Визуальный язык построен на контрастной типографике и акцентном цвете бренда; посадочные страницы и рекламные материалы используют общие компоненты и паттерны.</p>
+    <h2>Дизайн</h2>
+    <p>На следующем этапе был разработан концепт дизайна, отражающий ценности и позиционирование нового оператора. Мы предложили несколько вариантов дизайна, из которых был выбран наиболее удачный, сочетающий в себе современный стиль, удобство использования и соответствие испанской культуре.</p>
+    <p>После утверждения концепта дизайна мы приступили к масштабированию его на все страницы и элементы приложения и веб-сайта, обеспечивая единообразие стиля и интуитивно понятную навигацию. Параллельно велась работа над контентом, адаптированным для испанской аудитории.</p>
+  </section>
+
+  <section class="block">
+    <h2>Прототип</h2>
+    <p>Результаты исследования легли в основу разработки юзер-флоу — детальной схемы взаимодействия пользователя с приложением и веб-сайтом оператора. Мы продумали каждый шаг, от первого знакомства с брендом до активации SIM-карты и управления тарифным планом.</p>
+    <p>На основе юзер-флоу был создан кликабельный прототип, позволяющий протестировать логику и удобство использования интерфейса. Мы провели серию юзабилити-тестов с участием представителей целевой аудитории, чтобы выявить проблемные места и внести необходимые корректировки.</p>
+  </section>
+
+  <section class="block">
+    <h2>Экраны</h2>
+    <p>Ключевые экраны сайта и личного кабинета: главная, тарифы, подключение, активация SIM, личный кабинет.</p>
+    <div class="shots">
+      <div class="shot">Главная страница</div>
+      <div class="shot">Тарифы</div>
+      <div class="shot">Личный кабинет</div>
+      <div class="shot">Активация SIM</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Палитра бренда</h2>
+    <div class="palette">
+      <div class="swatch"><i style="background:#D00020"></i><span>#D00020</span></div>
+      <div class="swatch"><i style="background:#049A79"></i><span>#049A79</span></div>
+      <div class="swatch"><i style="background:#044D4A"></i><span>#044D4A</span></div>
+      <div class="swatch"><i style="background:#FFFFFF"></i><span>#FFFFFF</span></div>
+      <div class="swatch"><i style="background:#E2F3EF"></i><span>#E2F3EF</span></div>
+    </div>
   </section>
 
   <section class="block">
