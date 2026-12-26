@@ -121,9 +121,10 @@ a{color:inherit;text-decoration:none}
 .projects__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .project{background:rgba(10,10,10,.6);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
 .project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
-.project__media{position:relative;background:linear-gradient(135deg,#161616,#222);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;color:rgba(255,255,255,.22)}
+.project__media{position:relative;background:linear-gradient(135deg,#161616,#222);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;color:rgba(255,255,255,.22);overflow:hidden}
+.project__media img{width:100%;height:100%;object-fit:cover;display:block}
 .project__media--link{transition:background .3s,transform .3s}
-.project__media--link:hover{background:linear-gradient(135deg,#1f2f18,#2f4a22);transform:scale(1.01)}
+.project__media--link:hover{transform:scale(1.01)}
 .project__info{padding:24px;position:relative}
 .project__index{font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
 .project__info h3{font-size:24px;margin:8px 0 10px;letter-spacing:-.03em;font-weight:800;padding-right:44px}
@@ -290,7 +291,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
       <div class="projects__grid">
 
         <article class="project" data-category="products">
-          <a class="project__media project__media--link" href="yolka-app.html"><span>Yolka App</span></a>
+          <a class="project__media project__media--link" href="yolka-app.html">
+            <img src="yolka-app.jpg" alt="Yolka App" />
+          </a>
           <div class="project__info">
             <span class="project__index">01 · Продукт</span>
             <h3>Yolka App</h3>
@@ -304,7 +307,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="sites">
-          <a class="project__media project__media--link" href="yolka-site.html"><span>Yolka</span></a>
+          <a class="project__media project__media--link" href="yolka-site.html">
+            <img src="yolka-site.jpg" alt="Yolka Mobile — сайт сервиса" />
+          </a>
           <div class="project__info">
             <span class="project__index">02 · Сайт</span>
             <h3>Yolka Mobile — сайт сервиса</h3>
@@ -318,7 +323,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="landings">
-          <a class="project__media project__media--link" href="esim.html"><span>E-Sim</span></a>
+          <a class="project__media project__media--link" href="esim.html">
+            <img src="esim.jpg" alt="E-Sim" />
+          </a>
           <div class="project__info">
             <span class="project__index">03 · Лендинг</span>
             <h3>E-Sim</h3>
@@ -332,7 +339,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="products">
-          <a class="project__media project__media--link" href="valo.html"><span>VALO</span></a>
+          <a class="project__media project__media--link" href="valo.html">
+            <img src="valo.jpg" alt="VALO" />
+          </a>
           <div class="project__info">
             <span class="project__index">04 · Продукт</span>
             <h3>VALO</h3>
@@ -346,7 +355,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="products">
-          <a class="project__media project__media--link" href="vr360.html"><span>IN/EX VR</span></a>
+          <a class="project__media project__media--link" href="vr360.html">
+            <img src="vr360.jpg" alt="IN/EX VR 360°" />
+          </a>
           <div class="project__info">
             <span class="project__index">05 · Продукт</span>
             <h3>IN/EX — интерьеры в формате VR 360°</h3>
@@ -360,7 +371,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="products">
-          <a class="project__media project__media--link" href="sngg.html"><span>Sngg</span></a>
+          <a class="project__media project__media--link" href="sngg.html">
+            <img src="sngg.jpg" alt="Sngg 2.0" />
+          </a>
           <div class="project__info">
             <span class="project__index">06 · Продукт</span>
             <h3>Sngg 2.0</h3>
@@ -374,7 +387,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="products">
-          <a class="project__media project__media--link" href="askonamed.html"><span>Askona</span></a>
+          <a class="project__media project__media--link" href="askonamed.html">
+            <img src="askona.jpg" alt="AskonaMed" />
+          </a>
           <div class="project__info">
             <span class="project__index">07 · Продукт</span>
             <h3>AskonaMed</h3>
@@ -388,7 +403,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="sites">
-          <a class="project__media project__media--link" href="avtovaz.html"><span>АвтоВАЗ</span></a>
+          <a class="project__media project__media--link" href="avtovaz.html">
+            <img src="avtovaz.jpg" alt="АвтоВАЗ" />
+          </a>
           <div class="project__info">
             <span class="project__index">08 · Сайт</span>
             <h3>АвтоВАЗ</h3>
@@ -402,7 +419,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="sites">
-          <a class="project__media project__media--link" href="gazprom.html"><span>Газпром</span></a>
+          <a class="project__media project__media--link" href="gazprom.html">
+            <img src="gazprom.jpg" alt="Газпром нефть / Лига ВУЗов" />
+          </a>
           <div class="project__info">
             <span class="project__index">09 · Сайт</span>
             <h3>Газпром нефть / Лига ВУЗов</h3>
@@ -416,7 +435,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="sites">
-          <a class="project__media project__media--link" href="rostep.html"><span>РТС</span></a>
+          <a class="project__media project__media--link" href="rostep.html">
+            <img src="rostep.jpg" alt="РосТеплоСтрой" />
+          </a>
           <div class="project__info">
             <span class="project__index">10 · Сайт</span>
             <h3>РосТеплоСтрой</h3>
@@ -430,7 +451,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="landings">
-          <a class="project__media project__media--link" href="bahamas.html"><span>Bahamas</span></a>
+          <a class="project__media project__media--link" href="bahamas.html">
+            <img src="bahamas.jpg" alt="Bahamas classifieds" />
+          </a>
           <div class="project__info">
             <span class="project__index">11 · Лендинг</span>
             <h3>Bahamas classifieds</h3>
@@ -444,7 +467,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="landings">
-          <a class="project__media project__media--link" href="papyrus.html"><span>Papyrus</span></a>
+          <a class="project__media project__media--link" href="papyrus.html">
+            <img src="papyrus.jpg" alt="Papyrus" />
+          </a>
           <div class="project__info">
             <span class="project__index">12 · Лендинг</span>
             <h3>Papyrus</h3>
@@ -458,7 +483,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="software">
-          <a class="project__media project__media--link" href="vais.html"><span>VAIS</span></a>
+          <a class="project__media project__media--link" href="vais.html">
+            <img src="vais.jpg" alt="VAIS CRM" />
+          </a>
           <div class="project__info">
             <span class="project__index">13 · ПО</span>
             <h3>VAIS CRM</h3>
@@ -472,7 +499,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="software">
-          <a class="project__media project__media--link" href="omniloth.html"><span>OmniloTh</span></a>
+          <a class="project__media project__media--link" href="omniloth.html">
+            <img src="omniloth.jpg" alt="OmniloTh" />
+          </a>
           <div class="project__info">
             <span class="project__index">14 · ПО</span>
             <h3>OmniloTh</h3>
@@ -486,7 +515,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         </article>
 
         <article class="project" data-category="software">
-          <a class="project__media project__media--link" href="incarnet.html"><span>Incarnet</span></a>
+          <a class="project__media project__media--link" href="incarnet.html">
+            <img src="incarnet.jpg" alt="Incarnet" />
+          </a>
           <div class="project__info">
             <span class="project__index">15 · ПО</span>
             <h3>Incarnet</h3>
