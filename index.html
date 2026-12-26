@@ -7,153 +7,190 @@
 <meta name="description" content="Портфолио Дениса Волынова — продуктовый и UX/UI дизайнер, 16+ лет опыта." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--card:#151515;--text:#f5f5f5;--muted:#9a9a9a;--accent:#ffd166;--border:rgba(255,255,255,.08);--radius:18px;--max:1120px}
+:root{
+  --bg:#0a0a0a;
+  --bg-2:#101010;
+  --ink:#f5f5f5;
+  --muted:#9a9a9a;
+  --accent:#6ea8ff;
+  --accent-2:#8b5cf6;
+  --line:rgba(255,255,255,.09);
+  --radius:20px;
+  --max:1180px;
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:transparent;color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:transparent;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 
-/* Анимационный фон */
-.bg{
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  overflow:hidden;
-  background:
-    radial-gradient(600px circle at calc(20% + var(--scroll,0) * 30%) calc(15% + var(--scroll,0) * 20%), rgba(255,209,102,.07), transparent 60%),
-    radial-gradient(700px circle at calc(80% - var(--scroll,0) * 25%) calc(70% - var(--scroll,0) * 15%), rgba(90,140,255,.06), transparent 60%);
+/* ФОН — точечная сетка + сине-фиолетовые пятна */
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:
+  radial-gradient(700px circle at calc(18% + var(--scroll,0) * 22%) calc(12% + var(--scroll,0) * 16%), rgba(110,168,255,.16), transparent 62%),
+  radial-gradient(800px circle at calc(82% - var(--scroll,0) * 18%) calc(78% - var(--scroll,0) * 12%), rgba(139,92,246,.14), transparent 62%);
 }
-.bg::before{
-  content:"";
-  position:absolute;
-  inset:-2px;
-  background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
-  background-size:28px 28px;
-  opacity:.55;
-  transform:translateY(calc(var(--scroll,0) * -40px));
+.bg::before{content:"";position:absolute;inset:-2px;
+  background-image:radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.2px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(circle at 50% 28%, #000 0%, transparent 80%);
+  -webkit-mask-image:radial-gradient(circle at 50% 28%, #000 0%, transparent 80%);
+  transform:translateY(calc(var(--scroll,0) * -36px));
   transition:transform .1s linear;
 }
-.bg::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:radial-gradient(circle at 50% 0%, transparent 0%, rgba(10,10,10,.55) 70%, var(--bg) 100%);
-}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, transparent 0%, rgba(10,10,10,.45) 72%, var(--bg) 100%)}
 
-.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:18px 24px;backdrop-filter:blur(12px);background:rgba(10,10,10,.7)}
-.nav__logo{font-weight:700;letter-spacing:-.02em}
+/* ХЕДЕР — плашка с отступом 10px и скруглением */
+.nav{
+  position:sticky;
+  top:10px;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:var(--max);
+  width:calc(100% - 32px);
+  margin:0 auto;
+  padding:16px 24px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(10,10,10,.72);
+  backdrop-filter:blur(12px);
+}
+.nav__logo{font-weight:800;letter-spacing:-.03em}
 .nav__logo span{color:var(--accent)}
 .nav__links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
-.nav__links a:hover{color:var(--text)}
-.nav__cta{font-size:14px;padding:10px 18px;border:1px solid var(--border);border-radius:999px;transition:.2s}
-.nav__cta:hover{background:var(--text);color:var(--bg)}
-.hero{max-width:var(--max);margin:0 auto;padding:110px 24px 90px}
-.hero__badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px solid var(--border);padding:8px 14px;border-radius:999px;margin-bottom:30px}
-.hero__title{font-size:clamp(54px,11vw,128px);line-height:.95;font-weight:800;letter-spacing:-.04em;margin-bottom:26px}
-.hero__subtitle{max-width:560px;font-size:clamp(16px,2vw,20px);color:var(--muted);margin-bottom:22px}
-.hero__meta{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted);margin-bottom:34px}
+.nav__links a:hover{color:var(--ink)}
+.nav__cta{font-size:14px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;transition:.2s}
+.nav__cta:hover{background:var(--ink);color:var(--bg)}
+
+.hero{max-width:var(--max);margin:0 auto;padding:120px 24px 96px}
+.hero__eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:30px}
+.hero__title{font-size:clamp(64px,13vw,170px);line-height:.85;font-weight:900;letter-spacing:-.055em;text-transform:uppercase;margin-bottom:32px}
+.hero__title span{display:block}
+.hero__subtitle{max-width:600px;font-size:clamp(18px,2.2vw,23px);color:var(--muted);margin-bottom:34px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted);margin-bottom:34px}
 .hero__actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn{padding:14px 26px;border-radius:999px;font-size:15px;font-weight:500;transition:.2s}
-.btn--primary{background:var(--text);color:var(--bg)}
-.btn--primary:hover{background:var(--accent)}
-.btn--ghost{border:1px solid var(--border)}
-.btn--ghost:hover{border-color:var(--text)}
-.section{max-width:var(--max);margin:0 auto;padding:90px 24px;border-top:1px solid var(--border)}
-.section__label{font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
-.section__title{font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.05;margin-bottom:42px}
-.about__grid{display:grid;grid-template-columns:1fr 2fr;gap:44px;align-items:start}
-.about__photo{aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.btn{padding:16px 28px;border-radius:999px;font-size:15px;font-weight:600;transition:.2s;border:1px solid transparent}
+.btn--primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a0a0a}
+.btn--primary:hover{background:var(--ink);color:var(--bg)}
+.btn--ghost{border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--ink)}
+
+.section{max-width:var(--max);margin:0 auto;padding:100px 24px;border-top:1px solid var(--line)}
+.section--alt{background:var(--bg-2);max-width:none;border-top:none}
+.section--alt > .inner{max-width:var(--max);margin:0 auto;padding:100px 24px}
+.section__head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.section__num{font-size:12px;letter-spacing:.18em;color:var(--accent)}
+.section__label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.section__title{font-size:clamp(40px,6.5vw,84px);line-height:.92;font-weight:900;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:44px}
+
+/* ABOUT */
+.about__grid{display:grid;grid-template-columns:1fr 1.6fr;gap:52px;align-items:start}
+.about__photo{aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:var(--bg-2)}
 .about__photo img{width:100%;height:100%;object-fit:cover;object-position:58% 35%;display:block}
-.about__text h2{font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;margin-bottom:18px}
-.about__text p{color:var(--muted);margin-bottom:14px;max-width:620px}
-.about__stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px;padding-top:26px;border-top:1px solid var(--border)}
-.about__stats strong{display:block;font-size:26px;font-weight:700}
-.about__stats span{font-size:13px;color:var(--muted)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
-.filter{font-family:inherit;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
-.filter:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
-.filter.is-active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.about__text h2{font-size:clamp(26px,3.6vw,46px);line-height:1.02;letter-spacing:-.04em;text-transform:uppercase;font-weight:900;margin-bottom:22px}
+.about__text p{color:var(--muted);margin-bottom:16px;max-width:640px;font-size:17px}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.numbers strong{display:block;font-size:36px;font-weight:900;letter-spacing:-.04em}
+.numbers span{font-size:13px;color:var(--muted)}
+
+/* ПОДХОД */
+.approach{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.approach__card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:rgba(255,255,255,.02)}
+.approach__card span{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.approach__card b{display:block;font-size:20px;line-height:1;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:12px}
+.approach__card p{color:var(--muted);font-size:14px}
+
+/* ПРОЕКТЫ */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.filter{font-family:inherit;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.filter:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
+.filter.is-active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .projects__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.project{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
-.project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2)}
-.project__media{background:linear-gradient(135deg,#1a1a1a,#262626);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,.22);font-weight:700}
-.project__media--link{text-decoration:none;color:inherit;cursor:pointer;transition:background .3s,transform .3s}
+.project{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
+.project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+.project__media{position:relative;background:linear-gradient(135deg,#161616,#222);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;color:rgba(255,255,255,.22)}
+.project__media--link{transition:background .3s,transform .3s}
 .project__media--link:hover{background:linear-gradient(135deg,#1f2f18,#2f4a22);transform:scale(1.01)}
-.project__info{padding:22px;position:relative}
-.project__index{font-size:12px;color:var(--accent);letter-spacing:.1em}
-.project__info h3{font-size:21px;margin:8px 0 10px;letter-spacing:-.02em;padding-right:44px}
+.project__info{padding:24px;position:relative}
+.project__index{font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.project__info h3{font-size:24px;margin:8px 0 10px;letter-spacing:-.03em;font-weight:800;padding-right:44px}
 .project__info p{color:var(--muted);font-size:14px}
 .project__tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .project__tags span{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--muted)}
-.project__links{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
-.project__link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--accent);border-bottom:1px solid transparent;transition:.2s}
+.project__links{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}
+.project__link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent);border-bottom:1px solid transparent;transition:.2s}
 .project__link:hover{border-color:var(--accent)}
-.project__behance{
-  position:absolute;
-  top:18px;
-  right:18px;
-  width:38px;
-  height:38px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid var(--border);
-  border-radius:999px;
-  background:rgba(255,255,255,.04);
-  color:var(--muted);
-  transition:.2s;
-}
-.project__behance:hover{
-  color:var(--text);
-  border-color:var(--text);
-  background:rgba(255,255,255,.1);
-  transform:translateY(-1px);
-}
+.project__behance{position:absolute;top:18px;right:18px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:.2s}
+.project__behance:hover{color:var(--ink);border-color:var(--ink);background:rgba(255,255,255,.08)}
 .project__behance svg{width:18px;height:18px;display:block}
 .project.is-hidden{display:none}
-.timeline__item{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--border)}
+
+/* ДО/ПОСЛЕ */
+.compare{margin-top:10px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.compare__row{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid var(--line)}
+.compare__row:first-child{border-top:none}
+.compare__row > div{padding:18px 22px;font-size:15px}
+.compare__row > div:first-child{color:var(--muted)}
+.compare__row > div:nth-child(2){color:var(--muted);border-left:1px solid var(--line)}
+.compare__row > div:nth-child(3){color:var(--ink);font-weight:700;border-left:1px solid var(--line)}
+.compare__head > div{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* ОПЫТ */
+.timeline__item{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--line)}
 .timeline__item:first-child{border-top:none}
 .timeline__date{font-size:14px;color:var(--muted)}
-.timeline__item h3{font-size:18px;margin-bottom:8px;letter-spacing:-.01em}
+.timeline__item h3{font-size:19px;margin-bottom:8px;letter-spacing:-.02em;font-weight:800}
 .timeline__item p{color:var(--muted);font-size:15px;max-width:680px}
+
+/* НАВЫКИ */
 .skills__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.skills__group h4{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:14px}
+.skills__group h4{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);margin-bottom:14px}
 .skills__group ul{list-style:none}
-.skills__group li{padding:9px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--muted)}
-.tg-card{display:flex;gap:20px;align-items:center;padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);transition:.25s;max-width:720px}
+.skills__group li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+
+/* TELEGRAM */
+.tg-card{display:flex;gap:20px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.02);transition:.25s;max-width:720px}
 .tg-card:hover{border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
-.tg-card__avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2b5278,#1c3a57);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;flex-shrink:0}
-.tg-card__body h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.tg-card__avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#6ea8ff,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#0a0a0a;flex-shrink:0}
+.tg-card__body h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px;font-weight:800}
 .tg-card__body p{color:var(--muted);font-size:14px;margin-bottom:10px}
-.tg-card__cta{font-size:14px;font-weight:500;color:var(--accent)}
+.tg-card__cta{font-size:14px;font-weight:600;color:var(--accent)}
 .tg-posts{margin-top:24px;max-width:720px;display:flex;flex-direction:column;gap:16px}
+.tg-fallback{display:none;flex-wrap:wrap;gap:18px;margin-top:18px}
+.tg-posts:empty + .tg-fallback{display:flex}
+
+/* КОНТАКТЫ */
 .contact__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.contact__item{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--border);border-radius:var(--radius);transition:.2s}
-.contact__item:hover{background:var(--card);border-color:rgba(255,255,255,.2)}
+.contact__item{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);transition:.2s;background:rgba(255,255,255,.02)}
+.contact__item:hover{border-color:rgba(255,255,255,.22)}
 .contact__item span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .contact__item strong{font-size:17px;font-weight:500}
-.footer{max-width:var(--max);margin:0 auto;padding:36px 24px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-top:1px solid var(--border)}
 
-/* Контент видим по умолчанию */
+.footer{max-width:var(--max);margin:0 auto;padding:36px 24px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
 .reveal{opacity:1;transform:none}
-html.js-ready .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+html.js-ready .reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
 html.js-ready .reveal.is-visible{opacity:1;transform:none}
 
-@media(max-width:760px){
-.nav__links{display:none}
-.hero{padding:70px 20px 60px}
-.section{padding:64px 20px}
-.about__grid{grid-template-columns:1fr}
-.about__stats{grid-template-columns:repeat(2,1fr)}
-.projects__grid{grid-template-columns:1fr}
-.timeline__item{grid-template-columns:1fr;gap:8px}
-.skills__grid{grid-template-columns:1fr}
-.contact__grid{grid-template-columns:1fr}
-.tg-card{flex-direction:column;text-align:center;align-items:center}
-.footer{flex-direction:column;gap:8px}
+@media(max-width:860px){
+  .nav{width:calc(100% - 20px);padding:14px 18px}
+  .nav__links{display:none}
+  .hero{padding:80px 20px 64px}
+  .section{padding:70px 20px}
+  .section--alt > .inner{padding:70px 20px}
+  .about__grid{grid-template-columns:1fr}
+  .numbers{grid-template-columns:repeat(2,1fr)}
+  .approach{grid-template-columns:1fr 1fr}
+  .projects__grid{grid-template-columns:1fr}
+  .timeline__item{grid-template-columns:1fr;gap:8px}
+  .skills__grid{grid-template-columns:1fr}
+  .contact__grid{grid-template-columns:1fr}
+  .tg-card{flex-direction:column;text-align:center;align-items:center}
+  .compare__row{grid-template-columns:1fr}
+  .compare__row > div:nth-child(2),.compare__row > div:nth-child(3){border-left:none;border-top:1px solid var(--line)}
+  .footer{flex-direction:column;gap:8px}
 }
 </style>
 </head>
@@ -164,10 +201,10 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
 <header class="nav">
   <a href="#top" class="nav__logo">Волынов<span>.</span></a>
   <nav class="nav__links">
+    <a href="#about">Обо мне</a>
+    <a href="#approach">Подход</a>
     <a href="#projects">Проекты</a>
     <a href="#experience">Опыт</a>
-    <a href="#skills">Навыки</a>
-    <a href="#telegram">Telegram</a>
     <a href="#contact">Контакты</a>
   </nav>
   <a href="#contact" class="nav__cta">Связаться</a>
@@ -175,11 +212,11 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
 
 <main id="top">
   <section class="hero">
-    <div class="hero__badge">PORTFOLIO · UX/UI DESIGN</div>
-    <h1 class="hero__title">Денис<br>Волынов</h1>
+    <div class="hero__eyebrow">UX/UI & Product Designer</div>
+    <h1 class="hero__title"><span>Денис</span><span>Волынов</span></h1>
     <p class="hero__subtitle">Продуктовый и UX/UI дизайнер. 16+ лет в дизайне: брендинг, мобильные приложения, дизайн-системы и управление командой.</p>
     <div class="hero__meta">
-      <span>Санкт-Петербург</span><span>•</span><span>Удалённо / гибрид</span><span>•</span><span>16+ лет опыта</span>
+      <span>Санкт-Петербург</span><span>·</span><span>Удалённо / гибрид</span><span>·</span><span>16+ лет опыта</span>
     </div>
     <div class="hero__actions">
       <a href="#projects" class="btn btn--primary">Смотреть проекты</a>
@@ -188,7 +225,10 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
   </section>
 
   <section class="section" id="about">
-    <div class="section__label">01 — Обо мне</div>
+    <div class="section__head">
+      <span class="section__num">01</span>
+      <span class="section__label">Обо мне</span>
+    </div>
     <div class="about__grid">
       <div class="about__photo">
         <img src="photo.jpg" alt="Денис Волынов" />
@@ -197,7 +237,7 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         <h2>Дизайн, который работает на метрики</h2>
         <p>Арт-директор и UX/UI-дизайнер. Веду проекты от концепции до реализации: бренд-стратегия, визуальный язык, UX, дизайн-система и передача в разработку.</p>
         <p>Запустил с нуля мобильное приложение Yolka Mobile (iOS, Android, web) и масштабировал его с рынка Испании на всю Европу. Использую AI-инструменты для ускорения работы с референсами и прототипами.</p>
-        <div class="about__stats">
+        <div class="numbers">
           <div><strong>100+</strong><span>продуктов и интерфейсов</span></div>
           <div><strong>15</strong><span>CRM-систем</span></div>
           <div><strong>25+</strong><span>личных кабинетов</span></div>
@@ -207,224 +247,239 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
     </div>
   </section>
 
-  <section class="section" id="projects">
-    <div class="section__label">02 — Проекты</div>
-    <h2 class="section__title">Избранные работы</h2>
-    <div class="filters">
-      <button class="filter is-active" data-filter="all">Все</button>
-      <button class="filter" data-filter="products">Продукты</button>
-      <button class="filter" data-filter="sites">Сайты</button>
-      <button class="filter" data-filter="landings">Лендинги</button>
-      <button class="filter" data-filter="software">ПО</button>
+  <section class="section" id="approach">
+    <div class="section__head">
+      <span class="section__num">02</span>
+      <span class="section__label">Подход</span>
     </div>
-    <div class="projects__grid">
+    <h2 class="section__title">Смело.<br>Осмысленно.</h2>
+    <div class="approach">
+      <div class="approach__card"><span>01</span><b>Ясность</b><p>Задача, аудитория, ограничения. Решения с обоснованием, как визуал влияет на метрики и опыт.</p></div>
+      <div class="approach__card"><span>02</span><b>Система</b><p>Компоненты, токены, состояния и документация — разработка быстрее, правок меньше.</p></div>
+      <div class="approach__card"><span>03</span><b>Скорость</b><p>AI-инструменты для референсов и прототипов, low-code, когда это быстрее кода и вёрстки.</p></div>
+      <div class="approach__card"><span>04</span><b>Команда</b><p>Тесная связка с разработкой и продуктом: состояния данных, ограничения логики, интеграции.</p></div>
+    </div>
+  </section>
 
-      <article class="project" data-category="products">
-        <a class="project__media project__media--link" href="yolka-app.html"><span>Yolka App</span></a>
-        <div class="project__info">
-          <span class="project__index">01 · Продукт</span>
-          <h3>Yolka App</h3>
-          <p>Мобильное приложение личного кабинета: UX/UI-кейс, сценарии и интерфейсы для iOS и Android.</p>
-          <div class="project__tags"><span>Mobile</span><span>UX/UI</span><span>App</span></div>
-          <div class="project__links">
-            <a class="project__link" href="yolka-app.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+  <section class="section section--alt" id="projects">
+    <div class="inner">
+      <div class="section__head">
+        <span class="section__num">03</span>
+        <span class="section__label">Проекты</span>
+      </div>
+      <h2 class="section__title">Избранные<br>работы</h2>
+      <div class="filters">
+        <button class="filter is-active" data-filter="all">Все</button>
+        <button class="filter" data-filter="products">Продукты</button>
+        <button class="filter" data-filter="sites">Сайты</button>
+        <button class="filter" data-filter="landings">Лендинги</button>
+        <button class="filter" data-filter="software">ПО</button>
+      </div>
+      <div class="projects__grid">
+
+        <article class="project" data-category="products">
+          <a class="project__media project__media--link" href="yolka-app.html"><span>Yolka App</span></a>
+          <div class="project__info">
+            <span class="project__index">01 · Продукт</span>
+            <h3>Yolka App</h3>
+            <p>Мобильное приложение личного кабинета: UX/UI-кейс, сценарии и интерфейсы для iOS и Android.</p>
+            <div class="project__tags"><span>Mobile</span><span>UX/UI</span><span>App</span></div>
+            <div class="project__links">
+              <a class="project__link" href="yolka-app.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+            </div>
+            <a class="project__behance" href="https://www.behance.net/gallery/260018851/UXUI-Case-YolkaApp" target="_blank" rel="noopener" aria-label="Yolka App на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
-          <a class="project__behance" href="https://www.behance.net/gallery/260018851/UXUI-Case-YolkaApp" target="_blank" rel="noopener" aria-label="Открыть кейс Yolka App на Behance">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
-          </a>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="sites">
-        <a class="project__media project__media--link" href="yolka-site.html"><span>Yolka</span></a>
-        <div class="project__info">
-          <span class="project__index">02 · Сайт</span>
-          <h3>Yolka Mobile — сайт сервиса</h3>
-          <p>Сайт мобильного оператора в Испании: брендинг, посадочные страницы, тарифы и визуальный язык.</p>
-          <div class="project__tags"><span>Brand</span><span>Web</span><span>Site</span></div>
-          <div class="project__links">
-            <a class="project__link" href="yolka-site.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="sites">
+          <a class="project__media project__media--link" href="yolka-site.html"><span>Yolka</span></a>
+          <div class="project__info">
+            <span class="project__index">02 · Сайт</span>
+            <h3>Yolka Mobile — сайт сервиса</h3>
+            <p>Сайт мобильного оператора в Испании: брендинг, посадочные страницы, тарифы и визуальный язык.</p>
+            <div class="project__tags"><span>Brand</span><span>Web</span><span>Site</span></div>
+            <div class="project__links">
+              <a class="project__link" href="yolka-site.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+            </div>
+            <a class="project__behance" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener" aria-label="Yolka Mobile на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
-          <a class="project__behance" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener" aria-label="Открыть кейс Yolka Mobile на Behance">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
-          </a>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="landings">
-        <a class="project__media project__media--link" href="esim.html"><span>E-Sim</span></a>
-        <div class="project__info">
-          <span class="project__index">03 · Лендинг</span>
-          <h3>E-Sim</h3>
-          <p>Мобильная связь под контролем: сервис виртуальных SIM-карт.</p>
-          <div class="project__tags"><span>Landing</span><span>Telecom</span></div>
-          <div class="project__links">
-            <a class="project__link" href="esim.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="landings">
+          <a class="project__media project__media--link" href="esim.html"><span>E-Sim</span></a>
+          <div class="project__info">
+            <span class="project__index">03 · Лендинг</span>
+            <h3>E-Sim</h3>
+            <p>Мобильная связь под контролем: сервис виртуальных SIM-карт.</p>
+            <div class="project__tags"><span>Landing</span><span>Telecom</span></div>
+            <div class="project__links"><a class="project__link" href="esim.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="products">
-        <a class="project__media project__media--link" href="valo.html"><span>VALO</span></a>
-        <div class="project__info">
-          <span class="project__index">04 · Продукт</span>
-          <h3>VALO</h3>
-          <p>Концепт выборщика апартаментов: интерфейс подбора и сравнения вариантов.</p>
-          <div class="project__tags"><span>Concept</span><span>UX/UI</span></div>
-          <div class="project__links">
-            <a class="project__link" href="valo.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="products">
+          <a class="project__media project__media--link" href="valo.html"><span>VALO</span></a>
+          <div class="project__info">
+            <span class="project__index">04 · Продукт</span>
+            <h3>VALO</h3>
+            <p>Концепт выборщика апартаментов: интерфейс подбора и сравнения вариантов.</p>
+            <div class="project__tags"><span>Concept</span><span>UX/UI</span></div>
+            <div class="project__links"><a class="project__link" href="valo.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="products">
-        <a class="project__media project__media--link" href="vr360.html"><span>IN/EX VR</span></a>
-        <div class="project__info">
-          <span class="project__index">05 · Продукт</span>
-          <h3>IN/EX ИНТЕРЬЕРЫ В ФОРМАТЕ VR 360°</h3>
-          <p>Интерьеры в формате VR 360°: визуализация и интерактивный просмотр.</p>
-          <div class="project__tags"><span>VR</span><span>360°</span><span>Visual</span></div>
-          <div class="project__links">
-            <a class="project__link" href="vr360.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="products">
+          <a class="project__media project__media--link" href="vr360.html"><span>IN/EX VR</span></a>
+          <div class="project__info">
+            <span class="project__index">05 · Продукт</span>
+            <h3>IN/EX ИНТЕРЬЕРЫ В ФОРМАТЕ VR 360°</h3>
+            <p>Интерьеры в формате VR 360°: визуализация и интерактивный просмотр.</p>
+            <div class="project__tags"><span>VR</span><span>360°</span><span>Visual</span></div>
+            <div class="project__links"><a class="project__link" href="vr360.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="products">
-        <a class="project__media project__media--link" href="sngg.html"><span>Sngg</span></a>
-        <div class="project__info">
-          <span class="project__index">11 / 15 · Продукт</span>
-          <h3>Sngg 2.0</h3>
-          <p>Редизайн продукта с многошаговыми сценариями.</p>
-          <div class="project__tags"><span>UX</span><span>Redesign</span></div>
-          <div class="project__links">
-            <a class="project__link" href="sngg.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="products">
+          <a class="project__media project__media--link" href="sngg.html"><span>Sngg</span></a>
+          <div class="project__info">
+            <span class="project__index">11 / 15 · Продукт</span>
+            <h3>Sngg 2.0</h3>
+            <p>Редизайн продукта с многошаговыми сценариями.</p>
+            <div class="project__tags"><span>UX</span><span>Redesign</span></div>
+            <div class="project__links"><a class="project__link" href="sngg.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="products">
-        <a class="project__media project__media--link" href="askonamed.html"><span>Askona</span></a>
-        <div class="project__info">
-          <span class="project__index">15 / 15 · Продукт</span>
-          <h3>AskonaMed</h3>
-          <p>Медицинский сервис: интерфейсы и пользовательские сценарии.</p>
-          <div class="project__tags"><span>MedTech</span><span>UI/UX</span></div>
-          <div class="project__links">
-            <a class="project__link" href="askonamed.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="products">
+          <a class="project__media project__media--link" href="askonamed.html"><span>Askona</span></a>
+          <div class="project__info">
+            <span class="project__index">15 / 15 · Продукт</span>
+            <h3>AskonaMed</h3>
+            <p>Медицинский сервис: интерфейсы и пользовательские сценарии.</p>
+            <div class="project__tags"><span>MedTech</span><span>UI/UX</span></div>
+            <div class="project__links"><a class="project__link" href="askonamed.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="sites">
-        <a class="project__media project__media--link" href="avtovaz.html"><span>АвтоВАЗ</span></a>
-        <div class="project__info">
-          <span class="project__index">10 / 15 · Сайт</span>
-          <h3>АвтоВАЗ</h3>
-          <p>Программа учёта технического обслуживания.</p>
-          <div class="project__tags"><span>Enterprise</span><span>UX</span></div>
-          <div class="project__links">
-            <a class="project__link" href="avtovaz.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="sites">
+          <a class="project__media project__media--link" href="avtovaz.html"><span>АвтоВАЗ</span></a>
+          <div class="project__info">
+            <span class="project__index">10 / 15 · Сайт</span>
+            <h3>АвтоВАЗ</h3>
+            <p>Программа учёта технического обслуживания.</p>
+            <div class="project__tags"><span>Enterprise</span><span>UX</span></div>
+            <div class="project__links"><a class="project__link" href="avtovaz.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="sites">
-        <a class="project__media project__media--link" href="gazprom.html"><span>Газпром</span></a>
-        <div class="project__info">
-          <span class="project__index">14 / 15 · Сайт</span>
-          <h3>Газпром нефть / Лига ВУЗов</h3>
-          <p>Платформа онлайн-обучения.</p>
-          <div class="project__tags"><span>EdTech</span><span>Platform</span></div>
-          <div class="project__links">
-            <a class="project__link" href="gazprom.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="sites">
+          <a class="project__media project__media--link" href="gazprom.html"><span>Газпром</span></a>
+          <div class="project__info">
+            <span class="project__index">14 / 15 · Сайт</span>
+            <h3>Газпром нефть / Лига ВУЗов</h3>
+            <p>Платформа онлайн-обучения.</p>
+            <div class="project__tags"><span>EdTech</span><span>Platform</span></div>
+            <div class="project__links"><a class="project__link" href="gazprom.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="sites">
-        <a class="project__media project__media--link" href="rostep.html"><span>РТС</span></a>
-        <div class="project__info">
-          <span class="project__index">09 / 15 · Сайт</span>
-          <h3>РосТеплоСтрой</h3>
-          <p>Корпоративный сайт и система заявок.</p>
-          <div class="project__tags"><span>Corporate</span><span>Web</span></div>
-          <div class="project__links">
-            <a class="project__link" href="rostep.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="sites">
+          <a class="project__media project__media--link" href="rostep.html"><span>РТС</span></a>
+          <div class="project__info">
+            <span class="project__index">09 / 15 · Сайт</span>
+            <h3>РосТеплоСтрой</h3>
+            <p>Корпоративный сайт и система заявок.</p>
+            <div class="project__tags"><span>Corporate</span><span>Web</span></div>
+            <div class="project__links"><a class="project__link" href="rostep.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="landings">
-        <a class="project__media project__media--link" href="bahamas.html"><span>Bahamas</span></a>
-        <div class="project__info">
-          <span class="project__index">06 / 15 · Лендинг</span>
-          <h3>Bahamas classifieds</h3>
-          <p>Промо-лендинг сервиса объявлений.</p>
-          <div class="project__tags"><span>Landing</span><span>Promo</span></div>
-          <div class="project__links">
-            <a class="project__link" href="bahamas.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="landings">
+          <a class="project__media project__media--link" href="bahamas.html"><span>Bahamas</span></a>
+          <div class="project__info">
+            <span class="project__index">06 / 15 · Лендинг</span>
+            <h3>Bahamas classifieds</h3>
+            <p>Промо-лендинг сервиса объявлений.</p>
+            <div class="project__tags"><span>Landing</span><span>Promo</span></div>
+            <div class="project__links"><a class="project__link" href="bahamas.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="landings">
-        <a class="project__media project__media--link" href="papyrus.html"><span>Papyrus</span></a>
-        <div class="project__info">
-          <span class="project__index">04 / 15 · Лендинг</span>
-          <h3>Papyrus</h3>
-          <p>Посадочная страница продукта.</p>
-          <div class="project__tags"><span>Landing</span><span>UI</span></div>
-          <div class="project__links">
-            <a class="project__link" href="papyrus.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="landings">
+          <a class="project__media project__media--link" href="papyrus.html"><span>Papyrus</span></a>
+          <div class="project__info">
+            <span class="project__index">04 / 15 · Лендинг</span>
+            <h3>Papyrus</h3>
+            <p>Посадочная страница продукта.</p>
+            <div class="project__tags"><span>Landing</span><span>UI</span></div>
+            <div class="project__links"><a class="project__link" href="papyrus.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="software">
-        <a class="project__media project__media--link" href="vais.html"><span>VAIS</span></a>
-        <div class="project__info">
-          <span class="project__index">03 / 15 · ПО</span>
-          <h3>VAIS CRM</h3>
-          <p>CRM-система для управления продажами и клиентами.</p>
-          <div class="project__tags"><span>CRM</span><span>B2B</span></div>
-          <div class="project__links">
-            <a class="project__link" href="vais.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="software">
+          <a class="project__media project__media--link" href="vais.html"><span>VAIS</span></a>
+          <div class="project__info">
+            <span class="project__index">03 / 15 · ПО</span>
+            <h3>VAIS CRM</h3>
+            <p>CRM-система для управления продажами и клиентами.</p>
+            <div class="project__tags"><span>CRM</span><span>B2B</span></div>
+            <div class="project__links"><a class="project__link" href="vais.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="software">
-        <a class="project__media project__media--link" href="omniloth.html"><span>OmniloTh</span></a>
-        <div class="project__info">
-          <span class="project__index">02 / 15 · ПО</span>
-          <h3>OmniloTh</h3>
-          <p>Внутренняя платформа с ролями и правами доступа.</p>
-          <div class="project__tags"><span>Enterprise</span><span>Platform</span></div>
-          <div class="project__links">
-            <a class="project__link" href="omniloth.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="software">
+          <a class="project__media project__media--link" href="omniloth.html"><span>OmniloTh</span></a>
+          <div class="project__info">
+            <span class="project__index">02 / 15 · ПО</span>
+            <h3>OmniloTh</h3>
+            <p>Внутренняя платформа с ролями и правами доступа.</p>
+            <div class="project__tags"><span>Enterprise</span><span>Platform</span></div>
+            <div class="project__links"><a class="project__link" href="omniloth.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="project" data-category="software">
-        <a class="project__media project__media--link" href="incarnet.html"><span>Incarnet</span></a>
-        <div class="project__info">
-          <span class="project__index">05 / 15 · ПО</span>
-          <h3>Incarnet</h3>
-          <p>Личный кабинет с дашбордами и отчётами.</p>
-          <div class="project__tags"><span>Dashboard</span><span>UI/UX</span></div>
-          <div class="project__links">
-            <a class="project__link" href="incarnet.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
+        <article class="project" data-category="software">
+          <a class="project__media project__media--link" href="incarnet.html"><span>Incarnet</span></a>
+          <div class="project__info">
+            <span class="project__index">05 / 15 · ПО</span>
+            <h3>Incarnet</h3>
+            <p>Личный кабинет с дашбордами и отчётами.</p>
+            <div class="project__tags"><span>Dashboard</span><span>UI/UX</span></div>
+            <div class="project__links"><a class="project__link" href="incarnet.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
           </div>
-        </div>
-      </article>
+        </article>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="section__head">
+      <span class="section__num">04</span>
+      <span class="section__label">Результаты</span>
+    </div>
+    <h2 class="section__title">Было → стало</h2>
+    <div class="compare">
+      <div class="compare__row compare__head">
+        <div>Показатель</div>
+        <div>До</div>
+        <div>После</div>
+      </div>
+      <div class="compare__row"><div>Смена тарифа</div><div>8 шагов</div><div>2 шага</div></div>
+      <div class="compare__row"><div>Сборка нового экрана</div><div>6–8 часов</div><div>до 4 часов</div></div>
+      <div class="compare__row"><div>Критические правки</div><div>—</div><div>−40–50%</div></div>
+      <div class="compare__row"><div>Скорость создания лендингов</div><div>—</div><div>+40%</div></div>
     </div>
   </section>
 
   <section class="section" id="experience">
-    <div class="section__label">03 — Опыт</div>
+    <div class="section__head">
+      <span class="section__num">05</span>
+      <span class="section__label">Опыт</span>
+    </div>
     <h2 class="section__title">Опыт работы</h2>
     <div class="timeline">
       <div class="timeline__item">
@@ -459,8 +514,11 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
   </section>
 
   <section class="section" id="skills">
-    <div class="section__label">04 — Навыки</div>
-    <h2 class="section__title">Навыки и инструменты</h2>
+    <div class="section__head">
+      <span class="section__num">06</span>
+      <span class="section__label">Навыки</span>
+    </div>
+    <h2 class="section__title">Навыки<br>и инструменты</h2>
     <div class="skills__grid">
       <div class="skills__group">
         <h4>Design</h4>
@@ -478,7 +536,10 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
   </section>
 
   <section class="section" id="telegram">
-    <div class="section__label">05 — Telegram</div>
+    <div class="section__head">
+      <span class="section__num">07</span>
+      <span class="section__label">Telegram</span>
+    </div>
     <h2 class="section__title">Дизайн-заметки</h2>
     <a class="tg-card" href="https://t.me/jesign_live" target="_blank" rel="noopener">
       <div class="tg-card__avatar">J</div>
@@ -488,15 +549,23 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         <span class="tg-card__cta">Читать канал в Telegram ↗</span>
       </div>
     </a>
-    <div class="tg-posts">
+    <div class="tg-posts" id="tg-posts">
       <script async src="https://telegram.org/js/telegram-widget.js?24" data-telegram-post="jesign_live/310" data-width="100%"></script>
       <script async src="https://telegram.org/js/telegram-widget.js?24" data-telegram-post="jesign_live/309" data-width="100%"></script>
       <script async src="https://telegram.org/js/telegram-widget.js?24" data-telegram-post="jesign_live/249" data-width="100%"></script>
     </div>
+    <div class="tg-fallback">
+      <a class="project__link" href="https://t.me/jesign_live/310" target="_blank" rel="noopener">Пост 310 ↗</a>
+      <a class="project__link" href="https://t.me/jesign_live/309" target="_blank" rel="noopener">Пост 309 ↗</a>
+      <a class="project__link" href="https://t.me/jesign_live/249" target="_blank" rel="noopener">Пост 249 ↗</a>
+    </div>
   </section>
 
   <section class="section" id="contact">
-    <div class="section__label">06 — Контакты</div>
+    <div class="section__head">
+      <span class="section__num">08</span>
+      <span class="section__label">Контакты</span>
+    </div>
     <h2 class="section__title">Давайте работать вместе</h2>
     <div class="contact__grid">
       <a href="tel:+79992461889" class="contact__item"><span>Телефон</span><strong>+7 999 246-18-89</strong></a>
@@ -513,10 +582,8 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
 </footer>
 
 <script>
-// Анимация появления — только если JS и IntersectionObserver работают
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('js-ready');
-
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -525,12 +592,10 @@ if ('IntersectionObserver' in window) {
       }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.section, .project, .timeline__item').forEach((el) => {
+  document.querySelectorAll('.section, .project, .timeline__item, .approach__card, .compare').forEach((el) => {
     el.classList.add('reveal');
     observer.observe(el);
   });
-
   setTimeout(() => {
     document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
       const rect = el.getBoundingClientRect();
@@ -539,7 +604,6 @@ if ('IntersectionObserver' in window) {
   }, 1200);
 }
 
-// Реакция фона на скролл
 let ticking = false;
 function updateScroll(){
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -548,14 +612,10 @@ function updateScroll(){
   ticking = false;
 }
 window.addEventListener('scroll', () => {
-  if (!ticking) {
-    ticking = true;
-    requestAnimationFrame(updateScroll);
-  }
+  if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
 }, { passive: true });
 updateScroll();
 
-// Фильтры проектов
 const filters = document.querySelectorAll('.filter');
 const projects = document.querySelectorAll('.project');
 filters.forEach((btn) => {
@@ -569,6 +629,14 @@ filters.forEach((btn) => {
     });
   });
 });
+
+setTimeout(() => {
+  const posts = document.getElementById('tg-posts');
+  if (posts && posts.children.length === 0) {
+    posts.style.display = 'none';
+    document.querySelector('.tg-fallback').style.display = 'flex';
+  }
+}, 2500);
 </script>
 </body>
 </html>
