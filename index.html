@@ -79,7 +79,7 @@ a{color:inherit;text-decoration:none}
 .hero__eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:30px}
 .hero__title{font-size:clamp(64px,13vw,170px);line-height:.85;font-weight:900;letter-spacing:-.055em;text-transform:uppercase;margin-bottom:32px}
 .hero__title span{display:block}
-.hero__subtitle{max-width:600px;font-size:clamp(18px,2.2vw,23px);color:var(--muted);margin-bottom:34px}
+.hero__subtitle{max-width:640px;font-size:clamp(18px,2.2vw,23px);color:var(--muted);margin-bottom:34px}
 .hero__meta{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted);margin-bottom:34px}
 .hero__actions{display:flex;gap:14px;flex-wrap:wrap}
 .btn{padding:16px 28px;border-radius:999px;font-size:15px;font-weight:600;transition:.2s;border:1px solid transparent}
@@ -140,15 +140,7 @@ a{color:inherit;text-decoration:none}
 
 /* ДО/ПОСЛЕ — отдельные карточки */
 .compare{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
-.compare__card{
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:rgba(10,10,10,.5);
-  padding:20px 22px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
+.compare__card{border:1px solid var(--line);border-radius:var(--radius);background:rgba(10,10,10,.5);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .compare__card h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .compare__pair{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .compare__before{color:var(--muted);font-size:16px;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
@@ -180,6 +172,7 @@ a{color:inherit;text-decoration:none}
 .tg-posts:empty + .tg-fallback{display:flex}
 
 /* КОНТАКТЫ */
+.contact__lead{font-size:clamp(18px,2.2vw,24px);color:var(--muted);margin:-22px 0 34px;max-width:640px}
 .contact__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .contact__item{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);transition:.2s;background:rgba(10,10,10,.5)}
 .contact__item:hover{border-color:rgba(255,255,255,.22)}
@@ -232,7 +225,7 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
   <section class="hero">
     <div class="hero__eyebrow">UX/UI & Product Designer</div>
     <h1 class="hero__title"><span>Денис</span><span>Волынов</span></h1>
-    <p class="hero__subtitle">Продуктовый и UX/UI дизайнер. 16+ лет в дизайне: брендинг, мобильные приложения, дизайн-системы и управление командой.</p>
+    <p class="hero__subtitle">Продуктовый и UX/UI-дизайнер. 16+ лет в дизайне: мобильные приложения, брендинг, дизайн-системы, управление командой. Довожу проекты от концепции до передачи в разработку.</p>
     <div class="hero__meta">
       <span>Санкт-Петербург</span><span>·</span><span>Удалённо / гибрид</span><span>·</span><span>16+ лет опыта</span>
     </div>
@@ -253,8 +246,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
       </div>
       <div class="about__text">
         <h2>Дизайн, который работает на метрики</h2>
-        <p>Арт-директор и UX/UI-дизайнер. Веду проекты от концепции до реализации: бренд-стратегия, визуальный язык, UX, дизайн-система и передача в разработку.</p>
-        <p>Запустил с нуля мобильное приложение Yolka Mobile (iOS, Android, web) и масштабировал его с рынка Испании на всю Европу. Использую AI-инструменты для ускорения работы с референсами и прототипами.</p>
+        <p>Арт-директор и UX/UI-дизайнер. Веду проекты целиком: бренд-стратегия, визуальный язык, UX-логика, дизайн-система и передача в разработку без потерь.</p>
+        <p>Ключевой запуск — Yolka Mobile: с нуля запустил мобильное приложение (iOS, Android, web) и масштабировал сервис с рынка Испании на всю Европу.</p>
+        <p>Активно использую AI-инструменты — для референсов, быстрых прототипов и сокращения пути от идеи до проверяемого макета.</p>
         <div class="numbers">
           <div><strong>100+</strong><span>продуктов и интерфейсов</span></div>
           <div><strong>15</strong><span>CRM-систем</span></div>
@@ -272,10 +266,10 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
     </div>
     <h2 class="section__title">Смело.<br>Осмысленно.</h2>
     <div class="approach">
-      <div class="approach__card"><span>01</span><b>Ясность</b><p>Задача, аудитория, ограничения. Решения с обоснованием, как визуал влияет на метрики и опыт.</p></div>
-      <div class="approach__card"><span>02</span><b>Система</b><p>Компоненты, токены, состояния и документация — разработка быстрее, правок меньше.</p></div>
-      <div class="approach__card"><span>03</span><b>Скорость</b><p>AI-инструменты для референсов и прототипов, low-code, когда это быстрее кода и вёрстки.</p></div>
-      <div class="approach__card"><span>04</span><b>Команда</b><p>Тесная связка с разработкой и продуктом: состояния данных, ограничения логики, интеграции.</p></div>
+      <div class="approach__card"><span>01</span><b>Ясность</b><p>Фиксирую задачу, аудиторию и ограничения до первого макета. Каждое решение обосновываю: как оно влияет на метрики и опыт пользователя.</p></div>
+      <div class="approach__card"><span>02</span><b>Система</b><p>Дизайн-системы с компонентами, токенами и состояниями. Разработка идёт быстрее, правок после релиза меньше.</p></div>
+      <div class="approach__card"><span>03</span><b>Скорость</b><p>AI-инструменты для референсов и прототипов; low-code, когда это быстрее вёрстки.</p></div>
+      <div class="approach__card"><span>04</span><b>Команда</b><p>Работаю в связке с разработкой и продуктом: состояния данных, ограничения логики и интеграции — всё до передачи макетов.</p></div>
     </div>
   </section>
 
@@ -300,11 +294,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
           <div class="project__info">
             <span class="project__index">01 · Продукт</span>
             <h3>Yolka App</h3>
-            <p>Мобильное приложение личного кабинета: UX/UI-кейс, сценарии и интерфейсы для iOS и Android.</p>
+            <p>Мобильный личный кабинет: UX/UI-кейс, сценарии и интерфейсы для iOS и Android.</p>
             <div class="project__tags"><span>Mobile</span><span>UX/UI</span><span>App</span></div>
-            <div class="project__links">
-              <a class="project__link" href="yolka-app.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
-            </div>
+            <div class="project__links"><a class="project__link" href="yolka-app.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
             <a class="project__behance" href="https://www.behance.net/gallery/260018851/UXUI-Case-YolkaApp" target="_blank" rel="noopener" aria-label="Yolka App на Behance">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
             </a>
@@ -318,9 +310,7 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
             <h3>Yolka Mobile — сайт сервиса</h3>
             <p>Сайт мобильного оператора в Испании: брендинг, посадочные страницы, тарифы и визуальный язык.</p>
             <div class="project__tags"><span>Brand</span><span>Web</span><span>Site</span></div>
-            <div class="project__links">
-              <a class="project__link" href="yolka-site.html">Открыть страницу кейса <span aria-hidden="true">→</span></a>
-            </div>
+            <div class="project__links"><a class="project__link" href="yolka-site.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
             <a class="project__behance" href="https://www.behance.net/gallery/229453015/Yolka-Mobile-service-provider-in-Spain" target="_blank" rel="noopener" aria-label="Yolka Mobile на Behance">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
             </a>
@@ -335,6 +325,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
             <p>Мобильная связь под контролем: сервис виртуальных SIM-карт.</p>
             <div class="project__tags"><span>Landing</span><span>Telecom</span></div>
             <div class="project__links"><a class="project__link" href="esim.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="E-Sim на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -346,6 +339,9 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
             <p>Концепт выборщика апартаментов: интерфейс подбора и сравнения вариантов.</p>
             <div class="project__tags"><span>Concept</span><span>UX/UI</span></div>
             <div class="project__links"><a class="project__link" href="valo.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="VALO на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -353,120 +349,153 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
           <a class="project__media project__media--link" href="vr360.html"><span>IN/EX VR</span></a>
           <div class="project__info">
             <span class="project__index">05 · Продукт</span>
-            <h3>IN/EX ИНТЕРЬЕРЫ В ФОРМАТЕ VR 360°</h3>
-            <p>Интерьеры в формате VR 360°: визуализация и интерактивный просмотр.</p>
+            <h3>IN/EX — интерьеры в формате VR 360°</h3>
+            <p>Визуализация и интерактивный просмотр интерьеров в VR 360°.</p>
             <div class="project__tags"><span>VR</span><span>360°</span><span>Visual</span></div>
             <div class="project__links"><a class="project__link" href="vr360.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="IN/EX VR на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="products">
           <a class="project__media project__media--link" href="sngg.html"><span>Sngg</span></a>
           <div class="project__info">
-            <span class="project__index">11 / 15 · Продукт</span>
+            <span class="project__index">06 · Продукт</span>
             <h3>Sngg 2.0</h3>
             <p>Редизайн продукта с многошаговыми сценариями.</p>
             <div class="project__tags"><span>UX</span><span>Redesign</span></div>
             <div class="project__links"><a class="project__link" href="sngg.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="Sngg 2.0 на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="products">
           <a class="project__media project__media--link" href="askonamed.html"><span>Askona</span></a>
           <div class="project__info">
-            <span class="project__index">15 / 15 · Продукт</span>
+            <span class="project__index">07 · Продукт</span>
             <h3>AskonaMed</h3>
             <p>Медицинский сервис: интерфейсы и пользовательские сценарии.</p>
             <div class="project__tags"><span>MedTech</span><span>UI/UX</span></div>
             <div class="project__links"><a class="project__link" href="askonamed.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="AskonaMed на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="sites">
           <a class="project__media project__media--link" href="avtovaz.html"><span>АвтоВАЗ</span></a>
           <div class="project__info">
-            <span class="project__index">10 / 15 · Сайт</span>
+            <span class="project__index">08 · Сайт</span>
             <h3>АвтоВАЗ</h3>
             <p>Программа учёта технического обслуживания.</p>
             <div class="project__tags"><span>Enterprise</span><span>UX</span></div>
             <div class="project__links"><a class="project__link" href="avtovaz.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="АвтоВАЗ на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="sites">
           <a class="project__media project__media--link" href="gazprom.html"><span>Газпром</span></a>
           <div class="project__info">
-            <span class="project__index">14 / 15 · Сайт</span>
+            <span class="project__index">09 · Сайт</span>
             <h3>Газпром нефть / Лига ВУЗов</h3>
             <p>Платформа онлайн-обучения.</p>
             <div class="project__tags"><span>EdTech</span><span>Platform</span></div>
             <div class="project__links"><a class="project__link" href="gazprom.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="Газпром нефть на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="sites">
           <a class="project__media project__media--link" href="rostep.html"><span>РТС</span></a>
           <div class="project__info">
-            <span class="project__index">09 / 15 · Сайт</span>
+            <span class="project__index">10 · Сайт</span>
             <h3>РосТеплоСтрой</h3>
             <p>Корпоративный сайт и система заявок.</p>
             <div class="project__tags"><span>Corporate</span><span>Web</span></div>
             <div class="project__links"><a class="project__link" href="rostep.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="РосТеплоСтрой на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="landings">
           <a class="project__media project__media--link" href="bahamas.html"><span>Bahamas</span></a>
           <div class="project__info">
-            <span class="project__index">06 / 15 · Лендинг</span>
+            <span class="project__index">11 · Лендинг</span>
             <h3>Bahamas classifieds</h3>
             <p>Промо-лендинг сервиса объявлений.</p>
             <div class="project__tags"><span>Landing</span><span>Promo</span></div>
             <div class="project__links"><a class="project__link" href="bahamas.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="Bahamas на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="landings">
           <a class="project__media project__media--link" href="papyrus.html"><span>Papyrus</span></a>
           <div class="project__info">
-            <span class="project__index">04 / 15 · Лендинг</span>
+            <span class="project__index">12 · Лендинг</span>
             <h3>Papyrus</h3>
             <p>Посадочная страница продукта.</p>
             <div class="project__tags"><span>Landing</span><span>UI</span></div>
             <div class="project__links"><a class="project__link" href="papyrus.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="Papyrus на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="software">
           <a class="project__media project__media--link" href="vais.html"><span>VAIS</span></a>
           <div class="project__info">
-            <span class="project__index">03 / 15 · ПО</span>
+            <span class="project__index">13 · ПО</span>
             <h3>VAIS CRM</h3>
             <p>CRM-система для управления продажами и клиентами.</p>
             <div class="project__tags"><span>CRM</span><span>B2B</span></div>
             <div class="project__links"><a class="project__link" href="vais.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="VAIS CRM на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="software">
           <a class="project__media project__media--link" href="omniloth.html"><span>OmniloTh</span></a>
           <div class="project__info">
-            <span class="project__index">02 / 15 · ПО</span>
+            <span class="project__index">14 · ПО</span>
             <h3>OmniloTh</h3>
             <p>Внутренняя платформа с ролями и правами доступа.</p>
             <div class="project__tags"><span>Enterprise</span><span>Platform</span></div>
             <div class="project__links"><a class="project__link" href="omniloth.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="OmniloTh на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="project" data-category="software">
           <a class="project__media project__media--link" href="incarnet.html"><span>Incarnet</span></a>
           <div class="project__info">
-            <span class="project__index">05 / 15 · ПО</span>
+            <span class="project__index">15 · ПО</span>
             <h3>Incarnet</h3>
             <p>Личный кабинет с дашбордами и отчётами.</p>
             <div class="project__tags"><span>Dashboard</span><span>UI/UX</span></div>
             <div class="project__links"><a class="project__link" href="incarnet.html">Открыть страницу кейса <span aria-hidden="true">→</span></a></div>
+            <a class="project__behance" href="https://www.behance.net/jesus-supe2498" target="_blank" rel="noopener" aria-label="Incarnet на Behance">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7v2h7V7zm-7.5 5.5c0-2.4-1.7-4.5-4.8-4.5H3v11h6.8c3.3 0 4.7-2 4.7-4.1 0-1.7-.9-3-2.4-3.5 1.3-.4 2.4-1.4 2.4-3.4zM6.5 10h3c1 0 1.5.5 1.5 1.3 0 .9-.6 1.4-1.6 1.4h-2.9V10zm3.2 6H6.5v-2.6h3.2c1.2 0 1.8.6 1.8 1.3 0 .9-.7 1.3-1.8 1.3zM15 13.3c0-.8.6-1.4 1.5-1.4s1.4.6 1.4 1.4H15zm3.1 2.5c-.4.8-1.2 1.2-2.2 1.2-1.5 0-2.6-1.1-2.6-2.7 0-1.6 1.1-2.7 2.6-2.7 1.6 0 2.6 1.2 2.5 3h-3.7c.1 1 .7 1.6 1.4 1.6.5 0 1-.2 1.2-.7l1.8.3z"/></svg>
+            </a>
           </div>
         </article>
 
@@ -480,38 +509,23 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
       <span class="section__label">Результаты</span>
     </div>
     <h2 class="section__title">Было → стало</h2>
+    <p class="contact__lead" style="margin:-22px 0 34px">Данные по Yolka Mobile, без усреднения по всем проектам.</p>
     <div class="compare">
       <div class="compare__card">
-        <h4>Смена тарифа</h4>
-        <div class="compare__pair">
-          <span class="compare__before">8 шагов</span>
-          <span class="compare__arrow">→</span>
-          <span class="compare__after">2 шага</span>
-        </div>
+        <h4>Смена тарифа в приложении</h4>
+        <div class="compare__pair"><span class="compare__before">8 шагов</span><span class="compare__arrow">→</span><span class="compare__after">2 шага</span></div>
       </div>
       <div class="compare__card">
-        <h4>Сборка нового экрана</h4>
-        <div class="compare__pair">
-          <span class="compare__before">6–8 часов</span>
-          <span class="compare__arrow">→</span>
-          <span class="compare__after">до 4 часов</span>
-        </div>
+        <h4>Сборка нового экрана из дизайн-системы</h4>
+        <div class="compare__pair"><span class="compare__before">6–8 часов</span><span class="compare__arrow">→</span><span class="compare__after">до 4 часов</span></div>
       </div>
       <div class="compare__card">
-        <h4>Критические правки</h4>
-        <div class="compare__pair">
-          <span class="compare__before">—</span>
-          <span class="compare__arrow">→</span>
-          <span class="compare__after">−40–50%</span>
-        </div>
+        <h4>Критические правки после передачи в разработку</h4>
+        <div class="compare__pair"><span class="compare__before">—</span><span class="compare__arrow">→</span><span class="compare__after">−40–50%</span></div>
       </div>
       <div class="compare__card">
-        <h4>Скорость создания лендингов</h4>
-        <div class="compare__pair">
-          <span class="compare__before">—</span>
-          <span class="compare__arrow">→</span>
-          <span class="compare__after">+40%</span>
-        </div>
+        <h4>Скорость производства лендингов</h4>
+        <div class="compare__pair"><span class="compare__before">—</span><span class="compare__arrow">→</span><span class="compare__after">+40%</span></div>
       </div>
     </div>
   </section>
@@ -527,21 +541,21 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
         <span class="timeline__date">Сен 2019 — Окт 2026</span>
         <div>
           <h3>Юнион Лаб · Продуктовый дизайнер / ведущий UX/UI</h3>
-          <p>100+ продуктов и интерфейсов: B2B/Enterprise, мобильные приложения, e-commerce, брендинг. Yolka Mobile, дизайн-система, 15 CRM, 25+ личных кабинетов.</p>
+          <p>100+ продуктов и интерфейсов: B2B/Enterprise, мобильные приложения, e-commerce, брендинг. Флагманские запуски — Yolka Mobile, дизайн-система компании, 15 CRM-систем, 25+ личных кабинетов.</p>
         </div>
       </div>
       <div class="timeline__item">
         <span class="timeline__date">Дек 2018 — Авг 2019</span>
         <div>
           <h3>Serenity · Коммуникационный дизайнер / web-дизайнер</h3>
-          <p>Презентации, рекламные материалы, макеты интерфейсов, лендинги, логотипы.</p>
+          <p>Презентации и рекламные материалы, лендинги, макеты интерфейсов, логотипы.</p>
         </div>
       </div>
       <div class="timeline__item">
         <span class="timeline__date">Фев 2016 — Ноя 2018</span>
         <div>
           <h3>Клиника доброго маркетолога №1 · Арт-директор / UX/UI</h3>
-          <p>12 фирменных стилей, брендинг для 8 клиентов, команда из 5 дизайнеров, рост эффективности на 40%.</p>
+          <p>12 фирменных стилей и брендинг для 8 клиентов; команда из 5 дизайнеров; рост эффективности производства материалов на 40%.</p>
         </div>
       </div>
       <div class="timeline__item">
@@ -571,7 +585,7 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
       </div>
       <div class="skills__group">
         <h4>Прочее</h4>
-        <ul><li>AI-прототипирование</li><li>Low-code / no-code</li><li>Управление командой</li><li>Исследования и редизайн</li></ul>
+        <ul><li>AI-прототипирование</li><li>Low-code / no-code</li><li>Управление командой</li><li>UX-исследования</li><li>Редизайн</li></ul>
       </div>
     </div>
   </section>
@@ -586,7 +600,7 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
       <div class="tg-card__avatar">J</div>
       <div class="tg-card__body">
         <h3>~ Jesign ~</h3>
-        <p>Канал образовательно-просветительского характера о графическом дизайне во всех его проявлениях.</p>
+        <p>Канал о дизайне во всех его проявлениях: от графики и брендинга до продуктового UX/UI. Заметки, разборы и находки из практики.</p>
         <span class="tg-card__cta">Читать канал в Telegram ↗</span>
       </div>
     </a>
@@ -608,6 +622,7 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
       <span class="section__label">Контакты</span>
     </div>
     <h2 class="section__title">Давайте работать вместе</h2>
+    <p class="contact__lead">Открыт к предложениям: продуктовый дизайнер / ведущий UX/UI.</p>
     <div class="contact__grid">
       <a href="tel:+79992461889" class="contact__item"><span>Телефон</span><strong>+7 999 246-18-89</strong></a>
       <a href="mailto:jesus-superstar@yandex.ru" class="contact__item"><span>Email</span><strong>jesus-superstar@yandex.ru</strong></a>
