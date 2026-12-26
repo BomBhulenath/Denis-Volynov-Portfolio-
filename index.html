@@ -13,10 +13,10 @@
   --bg:#0a0a0a;
   --bg-2:#101010;
   --ink:#f5f5f5;
-  --muted:#9a9a9a;
-  --accent:#6ea8ff;
-  --accent-2:#8b5cf6;
-  --line:rgba(255,255,255,.09);
+  --muted:#b3b3b3;
+  --accent:#ffd166;
+  --accent-2:#c98a2e;
+  --line:rgba(255,255,255,.1);
   --radius:20px;
   --max:1180px;
 }
@@ -25,22 +25,33 @@ html{scroll-behavior:smooth;background:var(--bg)}
 body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:transparent;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 
-/* ФОН — точечная сетка + сине-фиолетовые пятна */
-.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:
-  radial-gradient(700px circle at calc(18% + var(--scroll,0) * 22%) calc(12% + var(--scroll,0) * 16%), rgba(110,168,255,.16), transparent 62%),
-  radial-gradient(800px circle at calc(82% - var(--scroll,0) * 18%) calc(78% - var(--scroll,0) * 12%), rgba(139,92,246,.14), transparent 62%);
+/* ФОН: движущиеся градиенты — исходные цвета CodePen LYjvEJj */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  --x: calc(var(--posX, 0) * 1px);
+  --y: calc(var(--posY, 0) * 1px);
+  background-image:
+    linear-gradient(115deg, rgb(211 255 215), rgb(0 0 0)),
+    radial-gradient(90% 100% at calc(50% + var(--x)) calc(0% + var(--y)), rgb(200 200 200), rgb(22 0 45)),
+    radial-gradient(100% 100% at calc(80% - var(--x)) calc(0% - var(--y)), rgb(250 255 0), rgb(36 0 0)),
+    radial-gradient(150% 210% at calc(100% + var(--x)) calc(0% + var(--y)), rgb(20 175 125), rgb(0 10 255)),
+    radial-gradient(100% 100% at calc(100% - var(--x)) calc(30% - var(--y)), rgb(255 77 0), rgb(0 200 255)),
+    linear-gradient(60deg, rgb(255 0 0), rgb(120 86 255));
+  background-blend-mode: overlay, overlay, difference, difference, difference, normal;
 }
-.bg::before{content:"";position:absolute;inset:-2px;
-  background-image:radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.2px);
-  background-size:26px 26px;
-  mask-image:radial-gradient(circle at 50% 28%, #000 0%, transparent 80%);
-  -webkit-mask-image:radial-gradient(circle at 50% 28%, #000 0%, transparent 80%);
-  transform:translateY(calc(var(--scroll,0) * -36px));
-  transition:transform .1s linear;
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:rgba(10,10,10,.55);
+  backdrop-filter:blur(2px);
 }
-.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, transparent 0%, rgba(10,10,10,.45) 72%, var(--bg) 100%)}
 
-/* ХЕДЕР — плашка с отступом 10px и скруглением */
+/* ХЕДЕР — плашка */
 .nav{
   position:sticky;
   top:10px;
@@ -54,7 +65,7 @@ a{color:inherit;text-decoration:none}
   padding:16px 24px;
   border:1px solid var(--line);
   border-radius:var(--radius);
-  background:rgba(10,10,10,.72);
+  background:rgba(10,10,10,.78);
   backdrop-filter:blur(12px);
 }
 .nav__logo{font-weight:800;letter-spacing:-.03em}
@@ -74,11 +85,11 @@ a{color:inherit;text-decoration:none}
 .btn{padding:16px 28px;border-radius:999px;font-size:15px;font-weight:600;transition:.2s;border:1px solid transparent}
 .btn--primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a0a0a}
 .btn--primary:hover{background:var(--ink);color:var(--bg)}
-.btn--ghost{border-color:var(--line)}
+.btn--ghost{border-color:var(--line);background:rgba(10,10,10,.4)}
 .btn--ghost:hover{border-color:var(--ink)}
 
 .section{max-width:var(--max);margin:0 auto;padding:100px 24px;border-top:1px solid var(--line)}
-.section--alt{background:var(--bg-2);max-width:none;border-top:none}
+.section--alt{background:rgba(16,16,16,.62);max-width:none;border-top:none;backdrop-filter:blur(6px)}
 .section--alt > .inner{max-width:var(--max);margin:0 auto;padding:100px 24px}
 .section__head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
 .section__num{font-size:12px;letter-spacing:.18em;color:var(--accent)}
@@ -97,18 +108,18 @@ a{color:inherit;text-decoration:none}
 
 /* ПОДХОД */
 .approach{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.approach__card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:rgba(255,255,255,.02)}
+.approach__card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:rgba(10,10,10,.4)}
 .approach__card span{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .approach__card b{display:block;font-size:20px;line-height:1;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:12px}
 .approach__card p{color:var(--muted);font-size:14px}
 
 /* ПРОЕКТЫ */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
-.filter{font-family:inherit;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.filter{font-family:inherit;font-size:14px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(10,10,10,.4);color:var(--muted);cursor:pointer;transition:.2s}
 .filter:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
 .filter.is-active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .projects__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.project{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
+.project{background:rgba(10,10,10,.6);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
 .project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
 .project__media{position:relative;background:linear-gradient(135deg,#161616,#222);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;color:rgba(255,255,255,.22)}
 .project__media--link{transition:background .3s,transform .3s}
@@ -127,15 +138,22 @@ a{color:inherit;text-decoration:none}
 .project__behance svg{width:18px;height:18px;display:block}
 .project.is-hidden{display:none}
 
-/* ДО/ПОСЛЕ */
-.compare{margin-top:10px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.compare__row{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid var(--line)}
-.compare__row:first-child{border-top:none}
-.compare__row > div{padding:18px 22px;font-size:15px}
-.compare__row > div:first-child{color:var(--muted)}
-.compare__row > div:nth-child(2){color:var(--muted);border-left:1px solid var(--line)}
-.compare__row > div:nth-child(3){color:var(--ink);font-weight:700;border-left:1px solid var(--line)}
-.compare__head > div{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+/* ДО/ПОСЛЕ — отдельные карточки */
+.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+.compare__card{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(10,10,10,.5);
+  padding:20px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.compare__card h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.compare__pair{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.compare__before{color:var(--muted);font-size:16px;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.compare__arrow{color:var(--accent);font-size:16px}
+.compare__after{color:var(--ink);font-size:22px;font-weight:800;letter-spacing:-.02em}
 
 /* ОПЫТ */
 .timeline__item{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--line)}
@@ -151,9 +169,9 @@ a{color:inherit;text-decoration:none}
 .skills__group li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
 
 /* TELEGRAM */
-.tg-card{display:flex;gap:20px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.02);transition:.25s;max-width:720px}
+.tg-card{display:flex;gap:20px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(10,10,10,.5);transition:.25s;max-width:720px}
 .tg-card:hover{border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
-.tg-card__avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#6ea8ff,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#0a0a0a;flex-shrink:0}
+.tg-card__avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#0a0a0a;flex-shrink:0}
 .tg-card__body h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px;font-weight:800}
 .tg-card__body p{color:var(--muted);font-size:14px;margin-bottom:10px}
 .tg-card__cta{font-size:14px;font-weight:600;color:var(--accent)}
@@ -163,7 +181,7 @@ a{color:inherit;text-decoration:none}
 
 /* КОНТАКТЫ */
 .contact__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.contact__item{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);transition:.2s;background:rgba(255,255,255,.02)}
+.contact__item{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);transition:.2s;background:rgba(10,10,10,.5)}
 .contact__item:hover{border-color:rgba(255,255,255,.22)}
 .contact__item span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .contact__item strong{font-size:17px;font-weight:500}
@@ -184,19 +202,19 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
   .numbers{grid-template-columns:repeat(2,1fr)}
   .approach{grid-template-columns:1fr 1fr}
   .projects__grid{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr}
   .timeline__item{grid-template-columns:1fr;gap:8px}
   .skills__grid{grid-template-columns:1fr}
   .contact__grid{grid-template-columns:1fr}
   .tg-card{flex-direction:column;text-align:center;align-items:center}
-  .compare__row{grid-template-columns:1fr}
-  .compare__row > div:nth-child(2),.compare__row > div:nth-child(3){border-left:none;border-top:1px solid var(--line)}
   .footer{flex-direction:column;gap:8px}
 }
 </style>
 </head>
 <body>
 
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<div class="overlay" aria-hidden="true"></div>
 
 <header class="nav">
   <a href="#top" class="nav__logo">Волынов<span>.</span></a>
@@ -463,15 +481,38 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
     </div>
     <h2 class="section__title">Было → стало</h2>
     <div class="compare">
-      <div class="compare__row compare__head">
-        <div>Показатель</div>
-        <div>До</div>
-        <div>После</div>
+      <div class="compare__card">
+        <h4>Смена тарифа</h4>
+        <div class="compare__pair">
+          <span class="compare__before">8 шагов</span>
+          <span class="compare__arrow">→</span>
+          <span class="compare__after">2 шага</span>
+        </div>
       </div>
-      <div class="compare__row"><div>Смена тарифа</div><div>8 шагов</div><div>2 шага</div></div>
-      <div class="compare__row"><div>Сборка нового экрана</div><div>6–8 часов</div><div>до 4 часов</div></div>
-      <div class="compare__row"><div>Критические правки</div><div>—</div><div>−40–50%</div></div>
-      <div class="compare__row"><div>Скорость создания лендингов</div><div>—</div><div>+40%</div></div>
+      <div class="compare__card">
+        <h4>Сборка нового экрана</h4>
+        <div class="compare__pair">
+          <span class="compare__before">6–8 часов</span>
+          <span class="compare__arrow">→</span>
+          <span class="compare__after">до 4 часов</span>
+        </div>
+      </div>
+      <div class="compare__card">
+        <h4>Критические правки</h4>
+        <div class="compare__pair">
+          <span class="compare__before">—</span>
+          <span class="compare__arrow">→</span>
+          <span class="compare__after">−40–50%</span>
+        </div>
+      </div>
+      <div class="compare__card">
+        <h4>Скорость создания лендингов</h4>
+        <div class="compare__pair">
+          <span class="compare__before">—</span>
+          <span class="compare__arrow">→</span>
+          <span class="compare__after">+40%</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -582,6 +623,16 @@ html.js-ready .reveal.is-visible{opacity:1;transform:none}
 </footer>
 
 <script>
+const bg = document.getElementById('bg');
+if (bg) {
+  window.addEventListener('pointermove', (e) => {
+    const { clientX: x, clientY: y } = e;
+    const { top: t, left: l, width: w, height: h } = bg.getBoundingClientRect();
+    bg.style.setProperty('--posX', x - l - w / 2);
+    bg.style.setProperty('--posY', y - t - h / 2);
+  });
+}
+
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('js-ready');
   const observer = new IntersectionObserver((entries) => {
@@ -592,7 +643,7 @@ if ('IntersectionObserver' in window) {
       }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.section, .project, .timeline__item, .approach__card, .compare').forEach((el) => {
+  document.querySelectorAll('.section, .project, .timeline__item, .approach__card, .compare__card').forEach((el) => {
     el.classList.add('reveal');
     observer.observe(el);
   });
@@ -603,18 +654,6 @@ if ('IntersectionObserver' in window) {
     });
   }, 1200);
 }
-
-let ticking = false;
-function updateScroll(){
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const p = max > 0 ? window.scrollY / max : 0;
-  document.documentElement.style.setProperty('--scroll', p.toFixed(3));
-  ticking = false;
-}
-window.addEventListener('scroll', () => {
-  if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
-}, { passive: true });
-updateScroll();
 
 const filters = document.querySelectorAll('.filter');
 const projects = document.querySelectorAll('.project');
